@@ -60,3 +60,7 @@ JeanCaicedo.github.io/
 ├── Curriculum.pdf      # CV descargable
 └── README.md
 ```
+
+
+## Nota
+Pequeña actualización de mantenimiento del README.
