@@ -1,453 +1,426 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jean Caicedo — Desarrollo · Soporte TI · Oficina</title>
-<meta name="description" content="Portafolio de Jean Caicedo: desarrollador Fullstack Jr, técnico de soporte TI y perfil administrativo. Barranquilla, Colombia." />
-<link rel="canonical" href="https://jeancaicedo.github.io/" />
-<link rel="icon" href="images/icono.png" type="image/png" />
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://jeancaicedo.github.io/" />
-<meta property="og:title" content="Jean Caicedo — Desarrollo · Soporte TI · Oficina" />
-<meta property="og:description" content="Desarrollador Fullstack Jr, técnico de soporte TI y perfil administrativo. Barranquilla, Colombia." />
-<meta property="og:image" content="https://jeancaicedo.github.io/images/og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:locale" content="es_CO" />
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Jean Caicedo — Desarrollo · Soporte TI · Oficina" />
-<meta name="twitter:description" content="Desarrollador Fullstack Jr, técnico de soporte TI y perfil administrativo. Barranquilla, Colombia." />
-<meta name="twitter:image" content="https://jeancaicedo.github.io/images/og.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jean Caicedo | Desarrollador fullstack junior y soporte TI en Barranquilla</title>
+<meta name="description" content="Portafolio de Jean Caicedo, desarrollador fullstack junior y técnico de soporte TI en Barranquilla, Colombia. Proyectos con ASP.NET Core, Spring Boot, FastAPI, Node.js, Angular y React.">
+<link rel="canonical" href="https://jeancaicedo.github.io/">
+<link rel="icon" href="images/icono.png" type="image/png">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#eef3f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1526" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jeancaicedo.github.io/">
+<meta property="og:title" content="Jean Caicedo | Desarrollador fullstack junior y soporte TI">
+<meta property="og:description" content="Proyectos con ASP.NET Core, Spring Boot, FastAPI, Node.js, Angular y React. Barranquilla, Colombia.">
+<meta property="og:image" content="https://jeancaicedo.github.io/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jean Caicedo, desarrollador fullstack junior y soporte TI, Barranquilla">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Jean Caicedo","url":"https://jeancaicedo.github.io/","jobTitle":"Desarrollador fullstack junior","address":{"@type":"PostalAddress","addressLocality":"Barranquilla","addressCountry":"CO"},"knowsLanguage":["es","en"],"sameAs":["https://github.com/JeanCaicedo","https://www.linkedin.com/in/jeanncaicedo/"]}
+</script>
+<script>
+(function(d){d.classList.add('js');try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement);
+</script>
 <style>
-  :root{
-    --bg:#08080b; --surface:#111119cc; --surface2:#1a1a23cc;
-    --line:#262630; --line2:#33333f; --text:#ECECF1; --muted:#9A9AA8; --faint:#63636f;
-    --accent:#4f9bf5; --accent2:#22d3ee; --violet:#7c5cfc; --ok:#5ad19b;
-    --maxw:1140px;
-    --grad:linear-gradient(120deg,#22d3ee,#3b82f6,#7c5cfc);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);
-    line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  #bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.6}
-  .bg-ov{position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(120% 90% at 50% -10%,transparent,rgba(8,8,11,.55) 70%),linear-gradient(180deg,rgba(8,8,11,.45),rgba(8,8,11,.8))}
-  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.04}
-  .mn{font-family:'JetBrains Mono',monospace}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px;position:relative;z-index:2}
+/* Idea: el rombo del logo tiene caras; cada perfil enciende la suya. El resto de la página se mantiene sobria. */
+@font-face{font-family:'Archivo';src:url('fonts/archivo-latin.woff2') format('woff2');font-weight:400 800;font-stretch:62% 125%;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#eef3f9; --surface:#ffffff; --ink:#0b1b33; --muted:#46587a; --line:#c9d5e5;
+  --accent:#1f4fb8; --on-accent:#ffffff;
+  --cara-dev:#4478e0; --cara-soporte:#0c9fb6; --cara-oficina:#4a37b5;
+  --font:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --max:1120px; --gut:clamp(18px,4vw,40px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0a1526; --surface:#111f37; --ink:#e9f0fa; --muted:#a6b6d0; --line:#263a5a;
+  --accent:#86b4ff; --on-accent:#0a1526;
+  --cara-dev:#6d9bf5; --cara-soporte:#2fcfe2; --cara-oficina:#9b8bf5;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a1526; --surface:#111f37; --ink:#e9f0fa; --muted:#a6b6d0; --line:#263a5a;
+  --accent:#86b4ff; --on-accent:#0a1526;
+  --cara-dev:#6d9bf5; --cara-soporte:#2fcfe2; --cara-oficina:#9b8bf5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-stretch:118%;font-weight:700;letter-spacing:-.015em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}
+h3{font-size:1.3rem}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+img,svg{display:block;max-width:100%}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:calc(var(--max) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+.muted{color:var(--muted)}
+.salto{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:6px;z-index:20}
+.salto:focus{top:10px}
 
-  .topbar{position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line);
-    background:rgba(8,8,11,.72);backdrop-filter:blur(12px)}
-  .topbar .row{display:flex;align-items:center;justify-content:space-between;height:56px;
-    font-family:'JetBrains Mono',monospace;font-size:.8rem}
-  .brand{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:500}
-  .brand img{height:24px;width:auto;display:block}
-  .brand b{font-weight:700}
-  .brand .cur{color:var(--accent);animation:blink 1.1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .status{display:flex;align-items:center;gap:8px;color:var(--muted)}
-  .status .led{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
-  @media(max-width:560px){.status .txt{display:none}}
-  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--grad)}
+.barra{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.barra .wrap{display:flex;align-items:center;gap:clamp(14px,3vw,28px);min-height:62px}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none;font-weight:700;font-stretch:112%}
+.marca img{height:28px;width:auto}
+.barra nav{display:flex;gap:clamp(12px,2.6vw,26px)}
+.barra nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem;padding:10px 0;white-space:nowrap}
+.barra nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.tema{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer;place-items:center}
+.js .tema{display:grid}
+.tema:hover{border-color:var(--accent)}
+@media (max-width:480px){.barra nav a[href="#sobre"]{display:none}.perfiles button{padding:9px 11px;gap:7px}}
+@media (max-width:560px){.marca span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
-  .tracker{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:55;
-    display:flex;flex-direction:column;gap:13px;align-items:flex-end}
-  .tracker a{display:flex;align-items:center;gap:9px;color:var(--faint);font-family:'JetBrains Mono';font-size:.68rem;
-    text-transform:uppercase;letter-spacing:.1em;transition:.25s}
-  .tracker a .ln{width:16px;height:2px;background:currentColor;transition:.25s;border-radius:2px}
-  .tracker a .lb{opacity:0;transform:translateX(6px);transition:.25s}
-  .tracker a:hover,.tracker a.on{color:var(--text)}
-  .tracker a.on .ln{width:32px;background:var(--accent)}
-  .tracker a:hover .lb,.tracker a.on .lb{opacity:1;transform:none}
-  @media(max-width:980px){.tracker{display:none}}
+.inicio{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,25vw,290px);gap:clamp(24px,7vw,96px);align-items:center;padding-block:clamp(40px,7vw,84px) clamp(36px,5vw,60px)}
+h1{font-size:clamp(2.7rem,8.2vw,5.4rem);font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:.98}
+.cargo{margin-top:18px;font-size:clamp(1.15rem,2.5vw,1.5rem);font-weight:600;line-height:1.3;text-wrap:balance}
+.texto{margin-top:12px;max-width:58ch;color:var(--muted)}
+.perfiles{display:none;margin-top:26px}
+.js .perfiles{display:block}
+.perfiles p{font-size:.95rem;color:var(--muted);margin-bottom:8px}
+.perfiles div{display:flex;flex-wrap:wrap;gap:8px}
+.perfiles button{font:inherit;font-weight:600;font-size:.98rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer;display:flex;align-items:center;gap:9px}
+.perfiles button::before{content:"";width:9px;height:13px;background:var(--c);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.perfiles button:hover{border-color:var(--c)}
+.perfiles button[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}
+.boton{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;padding:12px 22px;border-radius:8px}
+.boton:hover{filter:brightness(1.1)}
+.rombo{width:100%;height:auto}
+.rombo polygon{transition:opacity .45s ease}
+.rombo .cara{opacity:.2}
+.rombo[data-perfil="dev"] .c-dev,.rombo[data-perfil="soporte"] .c-soporte,.rombo[data-perfil="oficina"] .c-oficina{opacity:1}
+html:not(.js) .rombo .cara{opacity:1}
+@media (max-width:760px){
+  .inicio{grid-template-columns:minmax(0,1fr) 84px;gap:18px;align-items:start}
+  .inicio .cuerpo{display:contents}
+  .inicio .cuerpo>*{grid-column:1/-1}
+  .inicio .cuerpo h1{grid-column:1;grid-row:1;align-self:center}
+  .inicio .rombo{grid-column:2;grid-row:1}
+  .inicio .cuerpo>*:not(h1){margin-top:0}
+}
+.datos{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 32px;border-top:1px solid var(--line);padding-block:20px}
+.datos dt{font-size:.9rem;color:var(--muted)}
+.datos dd{font-weight:600}
+@media (max-width:820px){.datos{grid-template-columns:1fr 1fr;justify-content:stretch}}
 
-  section{position:relative}
-  section.wrap{padding-top:64px;padding-bottom:8px}
-  [id]{scroll-margin-top:72px}
-  .eyebrow{font-family:'JetBrains Mono';font-size:.72rem;letter-spacing:.16em;color:var(--accent);
-    display:flex;align-items:center;gap:10px;margin-bottom:26px}
-  .eyebrow .nn{color:var(--faint)}
-  .eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+section{padding-block:clamp(44px,6.5vw,80px)}
+.cab{max-width:62ch;margin-bottom:clamp(24px,4vw,40px)}
+.cab p{margin-top:10px;color:var(--muted)}
 
-  .hero{padding-top:52px;padding-bottom:18px}
-  .hero .meta{font-family:'JetBrains Mono';font-size:.76rem;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;margin-bottom:22px}
-  .hero .meta span{display:flex;align-items:center;gap:7px}
-  .hero .meta i{color:var(--accent);font-style:normal}
-  .hero h1{font-size:clamp(3rem,11vw,7.2rem);font-weight:700;line-height:.92;letter-spacing:-.04em}
-  .hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:1.4px var(--line2)}
-  .roleblock{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:14px}
-  .roleblock .arrow{font-family:'JetBrains Mono';color:var(--faint)}
-  .roleblock .role{font-family:'Space Grotesk';font-size:clamp(1.2rem,3vw,1.9rem);font-weight:600;
-    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .pitch{color:var(--muted);max-width:62ch;margin-top:18px;font-size:1.04rem;min-height:3em}
+.grande{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,4vw,48px);align-items:center;padding-bottom:clamp(36px,5vw,60px)}
+.captura{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.captura img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.pro h3{font-size:1.5rem}
+.pro .que{margin-top:10px}
+.pro ul{margin-top:14px;display:grid;gap:8px}
+.pro li{padding-left:20px;position:relative;color:var(--muted);font-size:1rem;line-height:1.5}
+.pro li::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:12px;background:var(--accent);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.pro .con{margin-top:14px;font-size:.95rem;font-weight:600}
+.pro .estado{margin-top:4px;font-size:.95rem;color:var(--muted)}
+.pro .ir{display:inline-block;margin-top:14px;font-weight:600}
+.pares{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,48px)}
+.pares .captura{margin-bottom:20px}
+@media (max-width:820px){.grande,.pares{grid-template-columns:minmax(0,1fr)}}
+.otros{margin-top:clamp(44px,6vw,68px)}
+.otros li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:4px 24px;padding-block:14px;border-top:1px solid var(--line)}
+.otros ul{margin:18px 0 20px;border-bottom:1px solid var(--line)}
+.otros a{font-weight:600}
+.otros .tec{color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.otros li{grid-template-columns:minmax(0,1fr)}}
 
-  .switch{display:inline-flex;gap:0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;margin-top:24px;background:rgba(8,8,11,.5)}
-  .switch button{font-family:'JetBrains Mono';font-weight:500;font-size:.82rem;color:var(--muted);background:transparent;
-    border:0;border-right:1px solid var(--line2);padding:11px 18px;cursor:pointer;transition:.22s;display:flex;align-items:center;gap:8px}
-  .switch button:last-child{border-right:0}
-  .switch button.active{color:#fff;background:var(--accent)}
-  .switch button:not(.active):hover{color:var(--text);background:var(--surface2)}
-  @media(max-width:560px){.switch{flex-wrap:wrap}.switch button{flex:1}}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.tres>div{border-top:4px solid var(--line);padding-top:18px}
+.tres>div.activo{border-color:var(--c)}
+html:not(.js) .tres>div{border-color:var(--c)}
+.tres ul{margin-top:14px;display:grid;gap:9px;color:var(--muted);font-size:1rem;line-height:1.5}
+@media (max-width:820px){.tres{grid-template-columns:minmax(0,1fr)}}
 
-  .cta-row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
-  .btn{padding:13px 22px;border-radius:11px;font-weight:600;font-size:.9rem;transition:.2s;
-    border:1px solid var(--line2);display:inline-flex;align-items:center;gap:8px;background:rgba(8,8,11,.4)}
-  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .btn.primary:hover{background:#6aa9f8;transform:translateY(-2px)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.tabla{width:100%;border-collapse:collapse}
+.tabla th,.tabla td{text-align:left;vertical-align:top;padding:13px 20px 13px 0;border-top:1px solid var(--line)}
+.tabla th{font-weight:600;width:52%}
+.tabla tr:last-child>*{border-bottom:1px solid var(--line)}
+.tambien{margin-top:20px;max-width:65ch}
 
-  .ticker{margin-top:42px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    overflow:hidden;white-space:nowrap;padding:14px 0;background:rgba(8,8,11,.35);
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .ticker .track{display:inline-flex;animation:scroll 28s linear infinite;font-family:'JetBrains Mono';font-size:.92rem;color:var(--muted)}
-  .ticker .track span{display:inline-flex;align-items:center;gap:30px;padding-right:30px}
-  .ticker .track b{color:var(--text);font-weight:500}
-  .ticker .track em{color:var(--accent);font-style:normal}
-  @keyframes scroll{to{transform:translateX(-50%)}}
+.sobre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,6vw,80px)}
+.sobre h2{margin-bottom:16px}
+.sobre p+p{margin-top:14px}
+.sobre h3{margin-bottom:14px}
+.estudios li{padding-block:12px;border-top:1px solid var(--line)}
+.estudios b{display:block;font-weight:600}
+@media (max-width:820px){.sobre{grid-template-columns:minmax(0,1fr)}}
 
-  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative;backdrop-filter:blur(6px)}
-  .col-12{grid-column:span 12}.col-7{grid-column:span 7}.col-5{grid-column:span 5}
-  .col-4{grid-column:span 4}.col-3{grid-column:span 3}
-  @media(max-width:820px){.col-7,.col-5,.col-4,.col-3{grid-column:span 12}.c2{grid-column:span 6}}
-  @media(max-width:560px){.c2{grid-column:span 12}}
+.contacto{background:var(--surface);border-top:1px solid var(--line)}
+.contacto .correo{display:inline-block;margin-block:18px 20px;font-size:clamp(1.1rem,3.6vw,1.9rem);font-weight:700;font-stretch:110%;overflow-wrap:anywhere}
+.contacto ul{display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:600}
+.pie{background:var(--surface);color:var(--muted);font-size:.95rem;padding-bottom:36px}
 
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
-  .sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700}
-  .sec-head p{color:var(--muted);font-size:.95rem;max-width:42ch}
-  @media(max-width:560px){.sec-head{flex-direction:column;align-items:flex-start;gap:8px}}
-  @media(max-width:560px){section.wrap{padding-top:46px;padding-bottom:4px}}
-
-  /* sobre mi */
-  .about p{color:var(--muted);font-size:1.02rem;margin-bottom:14px}
-  .about p b{color:var(--text);font-weight:600}
-  .about .hi{font-family:'Space Grotesk';font-size:1.5rem;color:var(--text);font-weight:600;margin-bottom:14px}
-  .about .hi span{color:var(--accent)}
-  .facts{display:flex;flex-direction:column;gap:0}
-  .facts .f{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem}
-  .facts .f:last-child{border-bottom:0}
-  .facts .f .k{font-family:'JetBrains Mono';color:var(--faint);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
-  .facts .f .v{color:var(--text);text-align:right;font-weight:500}
-
-  .facet h3{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:11px}
-  .facet .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--bg);
-    border:1px solid var(--line2);font-size:1.05rem}
-  .facet .tag{font-family:'JetBrains Mono';font-size:.66rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
-  .facet ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px}
-  .facet li{color:var(--muted);font-size:.9rem;padding-left:18px;position:relative}
-  .facet li::before{content:"\25B9";position:absolute;left:0;color:var(--accent)}
-  .facet{transition:.3s}
-  .facet.dim{opacity:.42}
-  .facet.spot{border-color:var(--accent);background:var(--surface2)}
-
-  .stackgroup .t{font-family:'JetBrains Mono';font-size:.7rem;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
-  .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{font-family:'JetBrains Mono';font-size:.78rem;padding:6px 11px;border-radius:8px;background:var(--bg);
-    border:1px solid var(--line2);color:var(--text)}
-
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-  .filters button{font-family:'JetBrains Mono';font-weight:500;font-size:.78rem;color:var(--muted);background:var(--surface);
-    border:1px solid var(--line2);padding:8px 14px;border-radius:8px;cursor:pointer;transition:.2s}
-  .filters button.active{color:#fff;background:var(--accent);border-color:var(--accent)}
-  .filters button:not(.active):hover{border-color:var(--accent);color:var(--accent)}
-  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  @media(max-width:820px){.projects{grid-template-columns:1fr 1fr}}
-  @media(max-width:540px){.projects{grid-template-columns:1fr}}
-  .proj{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px;
-    display:flex;flex-direction:column;gap:11px;transition:.25s;backdrop-filter:blur(6px)}
-  .proj:hover{transform:translateY(-4px);border-color:var(--accent);background:var(--surface2)}
-  .proj .top{display:flex;align-items:center;justify-content:space-between}
-  .proj .idx{font-family:'JetBrains Mono';font-size:.72rem;color:var(--faint)}
-  .proj .badge{font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
-  .proj h4{font-family:'Space Grotesk';font-size:1.1rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .proj h4 .ar{color:var(--faint);transition:.2s}
-  .proj:hover h4 .ar{color:var(--accent);transform:translate(2px,-2px)}
-  .proj p{color:var(--muted);font-size:.86rem;flex:1}
-  .proj .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .proj .t{font-family:'JetBrains Mono';font-size:.68rem;color:var(--faint);border:1px solid var(--line2);padding:3px 7px;border-radius:6px}
-
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-  @media(max-width:540px){.contact-grid{grid-template-columns:1fr}}
-  .clink{display:flex;align-items:center;gap:12px;padding:15px 16px;border:1px solid var(--line2);
-    border-radius:11px;background:var(--bg);transition:.2s}
-  .clink:hover{border-color:var(--accent);transform:translateX(3px)}
-  .clink .ci{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--surface2);
-    font-family:'JetBrains Mono';font-size:.95rem;color:var(--accent)}
-  .clink .cv{font-family:'JetBrains Mono';font-size:.68rem;color:var(--faint)}
-  .clink .cm{font-weight:600;font-size:.9rem}
-
-  footer{padding:36px 0;border-top:1px solid var(--line);color:var(--faint);
-    font-family:'JetBrains Mono';font-size:.78rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-
-  .rv{opacity:0;transform:translateY(20px);transition:.7s cubic-bezier(.2,.7,.2,1)}
-  .rv.in{opacity:1;transform:none}
-
-  @media(prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-    #bgv{display:none}
-    .bg-ov{background:linear-gradient(180deg,rgba(8,8,11,.6),rgba(8,8,11,.88))}
-    .rv{opacity:1!important;transform:none!important}
-  }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rombo polygon{transition:none}}
+@media print{.barra,.perfiles,.acciones{display:none!important}}
 </style>
 </head>
 <body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
 
-<video id="bgv" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
-  <source src="images/fondo.mp4" type="video/mp4" />
-</video>
-<div class="bg-ov"></div>
-
-<div class="topbar">
-  <div class="wrap row">
-    <div class="brand mn"><img src="images/icono.png" alt="logo" /> jean<b>.caicedo</b>()<span class="cur">_</span></div>
-    <div class="status mn"><span class="led"></span><span class="txt">disponible &middot; Barranquilla, CO</span></div>
-    <div class="progress" id="prog"></div>
+<header class="barra">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img src="images/icono.png" alt="" width="19" height="28"><span>Jean Caicedo</span></a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#perfil">Perfil</a>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 1.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>
+    </button>
   </div>
-</div>
-
-<nav class="tracker" id="tracker">
-  <a href="#inicio" class="on"><span class="lb">inicio</span><span class="ln"></span></a>
-  <a href="#sobre"><span class="lb">sobre mí</span><span class="ln"></span></a>
-  <a href="#perfil"><span class="lb">perfil</span><span class="ln"></span></a>
-  <a href="#stack"><span class="lb">stack</span><span class="ln"></span></a>
-  <a href="#proyectos"><span class="lb">proyectos</span><span class="ln"></span></a>
-  <a href="#contacto"><span class="lb">contacto</span><span class="ln"></span></a>
-</nav>
-
-<header class="wrap hero" id="inicio">
-  <div class="meta mn">
-    <span><i>&#9670;</i> <span id="edadHero">21</span> años &middot; Barranquilla, CO</span>
-    <span><i>&#9670;</i> Ingeniería de Sistemas (en curso)</span>
-    <span><i>&#9670;</i> ES nativo &middot; EN B1</span>
-  </div>
-  <h1>JEAN<span class="l2">CAICEDO</span></h1>
-  <div class="roleblock">
-    <span class="arrow mn">&gt;&gt;</span>
-    <span class="role" id="role">Desarrollador Fullstack Jr</span>
-  </div>
-  <p class="pitch" id="pitch"></p>
-
-  <div class="switch" role="tablist" aria-label="Cambiar enfoque">
-    <button class="active" data-role="dev">&#9698; Desarrollo</button>
-    <button data-role="soporte">&#9715; Soporte TI</button>
-    <button data-role="oficina">&#9638; Oficina</button>
-  </div>
-
-  <div class="cta-row">
-    <a class="btn primary" href="#proyectos">Ver proyectos &rarr;</a>
-    <a class="btn ghost" href="#contacto">Contacto</a>
-    <a class="btn ghost" href="Curriculum.pdf" download>Descargar CV &#8595;</a>
-    <a class="btn ghost" href="https://github.com/JeanCaicedo" target="_blank" rel="noopener">GitHub &#8599;</a>
-  </div>
-
-  <div class="ticker"><div class="track mn" id="track"></div></div>
 </header>
 
-<section class="wrap" id="sobre">
-  <div class="eyebrow mn"><span class="nn">01</span> SOBRE MÍ</div>
-  <div class="grid">
-    <div class="card col-7 about rv">
-      <p class="hi">Hola, soy Jean <span>&#9670;</span></p>
-      <p>Tengo <b><span id="edadAbout">21</span> años</b> y soy de <b>Barranquilla, Colombia</b>. Estudio <b>Ingeniería de Sistemas</b> en la Corporación Universitaria Latinoamericana (CUL); antes cursé estudios de ingeniería en la Universidad de la Costa (CUC).</p>
-      <p>Llevo un buen tiempo formándome por mi cuenta y construyendo proyectos reales. Me muevo cómodo en tres frentes: <b>desarrollo de software</b>, <b>soporte TI</b> y <b>herramientas de oficina</b>. Disfruto resolver problemas, explicar las cosas con claridad y dejar el trabajo bien hecho.</p>
-      <p>Estoy en busca de mi <b>primera oportunidad</b> para sumar a un equipo, aprender de gente con más experiencia y seguir creciendo.</p>
+<main id="contenido">
+  <div class="wrap" id="inicio">
+    <div class="inicio">
+      <div class="cuerpo">
+        <h1>Jean Caicedo</h1>
+        <div id="mensaje" aria-live="polite">
+          <p class="cargo" id="cargo">Desarrollador fullstack junior</p>
+          <p class="texto" id="texto">Construyo aplicaciones web completas, desde la base de datos hasta la pantalla. Mis proyectos usan ASP.NET Core, Spring Boot, FastAPI y Node.js en el servidor, y Angular y React en el navegador.</p>
+        </div>
+        <div class="perfiles" role="group" aria-labelledby="busca">
+          <p id="busca">¿Qué perfil buscas?</p>
+          <div>
+            <button type="button" data-perfil="dev" aria-pressed="true" style="--c:var(--cara-dev)">Desarrollo</button>
+            <button type="button" data-perfil="soporte" aria-pressed="false" style="--c:var(--cara-soporte)">Soporte TI</button>
+            <button type="button" data-perfil="oficina" aria-pressed="false" style="--c:var(--cara-oficina)">Oficina</button>
+          </div>
+        </div>
+        <div class="acciones">
+          <a class="boton" id="principal" href="#proyectos">Ver proyectos</a>
+          <a href="Curriculum.pdf" download="CV-Jean-Caicedo.pdf">Descargar CV (PDF)</a>
+          <a href="https://github.com/JeanCaicedo">GitHub</a>
+        </div>
+      </div>
+      <svg class="rombo" id="rombo" data-perfil="dev" viewBox="0 0 282 410" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#f4fbff"/><stop offset="1" stop-color="#6cc4ea"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#5b93f7"/><stop offset="1" stop-color="#3a3bb0"/></linearGradient>
+          <linearGradient id="g3" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#2ad5e2"/><stop offset="1" stop-color="#0a5fa3"/></linearGradient>
+          <linearGradient id="g4" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4fd6"/><stop offset="1" stop-color="#0d3f93"/></linearGradient>
+        </defs>
+        <polygon points="141,0 1,206 141,243" fill="url(#g1)"/>
+        <polygon class="cara c-dev" points="141,0 281,206 141,243" fill="url(#g2)"/>
+        <polygon class="cara c-soporte" points="1,206 141,243 141,410" fill="url(#g3)"/>
+        <polygon class="cara c-oficina" points="281,206 141,243 141,410" fill="url(#g4)"/>
+      </svg>
     </div>
-    <div class="card col-5 rv">
-      <div class="t mn" style="font-family:'JetBrains Mono';font-size:.7rem;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px">// ficha</div>
-      <div class="facts">
-        <div class="f"><span class="k">Edad</span><span class="v"><span id="edadFicha">21</span> años</span></div>
-        <div class="f"><span class="k">Ubicación</span><span class="v">Barranquilla, Colombia</span></div>
-        <div class="f"><span class="k">Estudiando</span><span class="v">Ing. de Sistemas — CUL</span></div>
-        <div class="f"><span class="k">Idiomas</span><span class="v">Español · Inglés B1</span></div>
-        <div class="f"><span class="k">Modalidad</span><span class="v">Remoto · Híbrido · Presencial</span></div>
-        <div class="f"><span class="k">Estado</span><span class="v" style="color:var(--ok)">En búsqueda activa</span></div>
+    <dl class="datos">
+      <div><dt>Ciudad</dt><dd>Barranquilla, Colombia</dd></div>
+      <div><dt>Estudios</dt><dd>Ingeniería de Sistemas, en curso</dd></div>
+      <div><dt>Idiomas</dt><dd>Español nativo, inglés B1</dd></div>
+      <div><dt>Modalidad</dt><dd>Remoto, híbrido o presencial</dd></div>
+    </dl>
+  </div>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Proyectos principales</h2>
+        <p>El código de todos está en GitHub. Las capturas usan datos de ejemplo.</p>
+      </div>
+
+      <article class="grande pro">
+        <div class="captura"><img src="images/proyectos/connecthub-1280.webp" srcset="images/proyectos/connecthub-720.webp 720w, images/proyectos/connecthub-1280.webp 1280w" sizes="(max-width:820px) 92vw, 640px" width="1280" height="800" alt="Panel de estadísticas de ConnectHub con publicaciones, seguidores, likes y gráficas por día"></div>
+        <div>
+          <h3>ConnectHub</h3>
+          <p class="que">Red social pequeña con publicaciones, comentarios, seguidores y notificaciones que llegan en vivo.</p>
+          <ul>
+            <li>Notificaciones con SignalR que solo recibe su destinatario</li>
+            <li>Likes y seguidores sin duplicados, controlados con índices únicos en la base</li>
+            <li>Compilación y pruebas automáticas en GitHub Actions</li>
+          </ul>
+          <p class="con">ASP.NET Core 8, Entity Framework, SQL Server, Angular 18</p>
+          <a class="ir" href="https://github.com/JeanCaicedo/ConnectHub">Ver el código de ConnectHub</a>
+        </div>
+      </article>
+
+      <article class="grande pro">
+        <div class="captura"><img src="images/proyectos/asistente-finanzas-1280.webp" srcset="images/proyectos/asistente-finanzas-720.webp 720w, images/proyectos/asistente-finanzas-1280.webp 1280w" sizes="(max-width:820px) 92vw, 640px" width="1280" height="800" loading="lazy" alt="Dashboard del asistente de finanzas con ingresos, gastos, neto del mes y gasto por categoría"></div>
+        <div>
+          <h3>Asistente de finanzas con IA</h3>
+          <p class="que">App de finanzas personales con presupuestos, metas y un chat para preguntar por tus gastos.</p>
+          <ul>
+            <li>El backend calcula cada cifra; la IA solo sugiere categorías y redacta</li>
+            <li>El dinero se guarda en enteros para no perder centavos</li>
+            <li>57 pruebas con pytest, y sigue funcionando sin clave de IA</li>
+          </ul>
+          <p class="con">Python, FastAPI, SQLite, React, TypeScript, Gemini</p>
+          <a class="ir" href="https://github.com/JeanCaicedo/asistente-finanzas-ia">Ver el código del asistente</a>
+        </div>
+      </article>
+
+      <div class="pares">
+        <article class="pro">
+          <div class="captura"><img src="images/proyectos/sgpr-1280.webp" srcset="images/proyectos/sgpr-720.webp 720w, images/proyectos/sgpr-1280.webp 1280w" sizes="(max-width:820px) 92vw, 520px" width="1280" height="800" loading="lazy" alt="Panel del administrador de SGPR con ventas del día, pedidos abiertos, reservas y alertas de inventario"></div>
+          <h3>SGPR</h3>
+          <p class="que">Sistema para restaurantes con vistas de cliente, mesero y administrador: mesas, pedidos, reservas e inventario.</p>
+          <p class="con">Node.js, Express, PostgreSQL (Supabase), React</p>
+          <p class="estado">Proyecto académico en equipo, en desarrollo.</p>
+          <a class="ir" href="https://github.com/JeanCaicedo/SGPR">Ver el código de SGPR</a>
+        </article>
+        <article class="pro">
+          <div class="captura"><img src="images/proyectos/distrofy-1280.webp" srcset="images/proyectos/distrofy-720.webp 720w, images/proyectos/distrofy-1280.webp 1280w" sizes="(max-width:820px) 92vw, 520px" width="1280" height="800" loading="lazy" alt="Catálogo de Distrofy con productos digitales, categorías, precios y botón para agregar al carrito"></div>
+          <h3>Distrofy</h3>
+          <p class="que">Tienda de productos digitales con catálogo, carrito y enlaces de descarga que vencen a los 7 días.</p>
+          <p class="con">Java 17, Spring Boot 3, PostgreSQL, Angular 20</p>
+          <p class="estado">El pago es simulado.</p>
+          <a class="ir" href="https://github.com/JeanCaicedo/Distrofy">Ver el código de Distrofy</a>
+        </article>
+      </div>
+
+      <div class="otros">
+        <h3>Otros proyectos y prácticas</h3>
+        <ul>
+          <li><a href="https://jeancaicedo.github.io/sistema-academico/">Sistema académico (demo)</a><span>Prototipo navegable con cuatro roles y registro de asistencia, sin backend.</span><span class="tec">HTML, CSS, JavaScript</span></li>
+          <li><a href="https://github.com/JeanCaicedo/chat-app">chat-app</a><span>Chat en vivo con registro de usuarios y API de salas.</span><span class="tec">React, Express, Socket.IO, MongoDB</span></li>
+          <li><a href="https://github.com/JeanCaicedo/barranquilla-ahora">barranquilla-ahora</a><span>Clima actual y noticias que mencionan a Barranquilla.</span><span class="tec">React, TypeScript, Express</span></li>
+          <li><a href="https://github.com/JeanCaicedo/To-Do-2.0">To-Do-2.0</a><span>API de tareas separada en rutas, controladores, servicios y repositorios.</span><span class="tec">Node.js, MongoDB, JWT</span></li>
+          <li><a href="https://github.com/JeanCaicedo/employees-api-mysql">employees-api-mysql</a><span>CRUD de empleados con SQL parametrizado, sin ORM.</span><span class="tec">Node.js, Express, MySQL</span></li>
+          <li><a href="https://github.com/JeanCaicedo/FakeStore">FakeStore</a><span>Tienda con búsqueda, carrito y favoritos, hecha sin frameworks.</span><span class="tec">HTML, CSS, JavaScript</span></li>
+          <li><a href="https://github.com/JeanCaicedo/POKEDEX">POKEDEX</a><span>Los primeros 151 Pokémon con búsqueda, filtro por tipo y favoritos.</span><span class="tec">JavaScript, PokéAPI</span></li>
+          <li><a href="https://github.com/JeanCaicedo/Software-TripleAAA">Software-TripleAAA</a><span>App de escritorio académica para registrar clientes y facturas.</span><span class="tec">Java, Swing</span></li>
+        </ul>
+        <a href="https://github.com/JeanCaicedo?tab=repositories">Ver todos los repositorios</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="wrap" id="perfil">
-  <div class="eyebrow mn"><span class="nn">02</span> PERFIL</div>
-  <div class="sec-head rv">
-    <h2>Un perfil, tres formas de aportar</h2>
-    <p>Cambia el enfoque arriba y el mensaje se adapta. Esto llevo a cada rol.</p>
-  </div>
-  <div class="grid">
-    <div class="card col-4 facet spot rv" data-facet="dev">
-      <h3><span class="ic">&#9698;</span> Desarrollo</h3>
-      <span class="tag mn">FULLSTACK JR</span>
-      <ul>
-        <li>APIs REST y GraphQL con Node.js, NestJS y Express</li>
-        <li>MySQL y PostgreSQL (Sequelize, Prisma); MongoDB</li>
-        <li>Frontend con React, Next.js y Angular</li>
-        <li>También .NET/C# y Java/Spring Boot; Docker y Git</li>
-      </ul>
-    </div>
-    <div class="card col-4 facet dim rv" data-facet="soporte">
-      <h3><span class="ic">&#9715;</span> Soporte TI</h3>
-      <span class="tag mn">HELP DESK N1</span>
-      <ul>
-        <li>Atención remota con AnyDesk y TeamViewer</li>
-        <li>Windows 10/11, impresoras, equipos y periféricos</li>
-        <li>Redes: TCP/IP, DNS, DHCP, VPN; diagnóstico</li>
-        <li>Gestión de tickets y documentación de casos</li>
-      </ul>
-    </div>
-    <div class="card col-4 facet dim rv" data-facet="oficina">
-      <h3><span class="ic">&#9638;</span> Oficina</h3>
-      <span class="tag mn">ADMINISTRATIVO</span>
-      <ul>
-        <li>Microsoft 365 y Google Workspace</li>
-        <li>Orden, atención al detalle y buen trato</li>
-        <li>Documentación clara y cumplimiento de tiempos</li>
-        <li>Comunicación con usuarios no técnicos</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="stack">
-  <div class="eyebrow mn"><span class="nn">03</span> STACK &amp; HERRAMIENTAS</div>
-  <div class="grid">
-    <div class="card col-3 c2 stackgroup rv"><div class="t">// Backend</div><div class="chips">
-      <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">NestJS</span>
-      <span class="chip">.NET / C#</span><span class="chip">Spring Boot</span><span class="chip">FastAPI</span>
-      <span class="chip">REST</span><span class="chip">GraphQL</span><span class="chip">JWT</span></div></div>
-    <div class="card col-3 c2 stackgroup rv"><div class="t">// Frontend</div><div class="chips">
-      <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Angular</span>
-      <span class="chip">TypeScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Tailwind</span></div></div>
-    <div class="card col-3 c2 stackgroup rv"><div class="t">// Datos &amp; DevOps</div><div class="chips">
-      <span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span>
-      <span class="chip">Prisma</span><span class="chip">Sequelize</span><span class="chip">Docker</span><span class="chip">Git</span></div></div>
-    <div class="card col-3 c2 stackgroup rv"><div class="t">// Soporte &amp; Oficina</div><div class="chips">
-      <span class="chip">Windows 10/11</span><span class="chip">Redes TCP/IP</span><span class="chip">AnyDesk</span>
-      <span class="chip">TeamViewer</span><span class="chip">Microsoft 365</span><span class="chip">G. Workspace</span></div></div>
-  </div>
-</section>
-
-<section class="wrap" id="proyectos">
-  <div class="eyebrow mn"><span class="nn">04</span> PROYECTOS</div>
-  <div class="sec-head rv">
-    <h2>Cosas que he construido</h2>
-    <p>Filtra por tipo. Cada tarjeta enlaza a su repositorio en GitHub.</p>
-  </div>
-  <div class="filters mn rv" id="filters">
-    <button class="active" data-f="all">todos</button>
-    <button data-f="full">full-stack</button>
-    <button data-f="api">backend / api</button>
-    <button data-f="front">frontend</button>
-    <button data-f="desktop">escritorio / java</button>
-    <button data-f="data">bases de datos</button>
-  </div>
-  <div class="projects" id="projects"></div>
-</section>
-
-<section class="wrap" id="contacto">
-  <div class="eyebrow mn"><span class="nn">05</span> CONTACTO</div>
-  <div class="grid">
-    <div class="card col-12 rv">
-      <h2 style="font-size:1.9rem;margin-bottom:8px">¿Hablamos?</h2>
-      <p style="color:var(--muted);max-width:56ch">Busco mi primera oportunidad para sumar a un equipo, aprender y crecer. Disponible para roles de desarrollo, soporte TI o administrativos.</p>
-      <div class="contact-grid">
-        <a class="clink" href="mailto:juliojeancarlos780@gmail.com"><span class="ci">@</span><span><span class="cv">email</span><br><span class="cm">juliojeancarlos780@gmail.com</span></span></a>
-        <a class="clink" href="https://www.linkedin.com/in/jeanncaicedo/" target="_blank" rel="noopener"><span class="ci">in</span><span><span class="cv">linkedin</span><br><span class="cm">/in/jeanncaicedo</span></span></a>
-        <a class="clink" href="https://github.com/JeanCaicedo" target="_blank" rel="noopener"><span class="ci">{}</span><span><span class="cv">github</span><br><span class="cm">/JeanCaicedo</span></span></a>
-        <a class="clink" href="Curriculum.pdf" download><span class="ci">&#8595;</span><span><span class="cv">currículum</span><br><span class="cm">Descargar CV (PDF)</span></span></a>
+  <section id="perfil">
+    <div class="wrap">
+      <div class="cab">
+        <h2>En qué puedo ayudar</h2>
+        <p>Busco mi primera oportunidad en cualquiera de estas tres áreas.</p>
+      </div>
+      <div class="tres">
+        <div data-area="dev" class="activo" style="--c:var(--cara-dev)">
+          <h3>Desarrollo</h3>
+          <ul>
+            <li>APIs REST con autenticación y roles</li>
+            <li>Diseño de bases de datos relacionales</li>
+            <li>Interfaces web con Angular y React</li>
+            <li>Git, GitHub y documentación del proyecto</li>
+          </ul>
+        </div>
+        <div data-area="soporte" style="--c:var(--cara-soporte)">
+          <h3>Soporte TI</h3>
+          <ul>
+            <li>Atención remota con AnyDesk y TeamViewer</li>
+            <li>Instalación de Windows 10 y 11, equipos e impresoras</li>
+            <li>Diagnóstico de red: IP, DNS, DHCP y VPN</li>
+            <li>Registro de cada caso y explicación paso a paso</li>
+          </ul>
+        </div>
+        <div data-area="oficina" style="--c:var(--cara-oficina)">
+          <h3>Oficina</h3>
+          <ul>
+            <li>Microsoft 365 y Google Workspace</li>
+            <li>Documentos ordenados y claros</li>
+            <li>Atención a personas que no son técnicas</li>
+            <li>Capacitación en el uso de herramientas</li>
+          </ul>
+        </div>
       </div>
     </div>
+  </section>
+
+  <section id="tecnologias">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Tecnologías y dónde las usé</h2>
+      </div>
+      <table class="tabla">
+        <thead><tr><th scope="col">Tecnología</th><th scope="col">Proyecto</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">C#, ASP.NET Core, SQL Server</th><td><a href="https://github.com/JeanCaicedo/ConnectHub">ConnectHub</a></td></tr>
+          <tr><th scope="row">Java, Spring Boot, PostgreSQL</th><td><a href="https://github.com/JeanCaicedo/Distrofy">Distrofy</a></td></tr>
+          <tr><th scope="row">Python, FastAPI, pytest</th><td><a href="https://github.com/JeanCaicedo/asistente-finanzas-ia">Asistente de finanzas</a></td></tr>
+          <tr><th scope="row">Node.js, Express</th><td><a href="https://github.com/JeanCaicedo/SGPR">SGPR</a>, <a href="https://github.com/JeanCaicedo/chat-app">chat-app</a></td></tr>
+          <tr><th scope="row">Angular</th><td><a href="https://github.com/JeanCaicedo/ConnectHub">ConnectHub</a>, <a href="https://github.com/JeanCaicedo/Distrofy">Distrofy</a></td></tr>
+          <tr><th scope="row">React</th><td><a href="https://github.com/JeanCaicedo/asistente-finanzas-ia">Asistente de finanzas</a>, <a href="https://github.com/JeanCaicedo/SGPR">SGPR</a></td></tr>
+        </tbody>
+      </table>
+      <p class="tambien muted">También he practicado con NestJS, Prisma, GraphQL, Next.js, MongoDB, MySQL y Docker.</p>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap sobre">
+      <div>
+        <h2>Sobre mí</h2>
+        <p>Estudio Ingeniería de Sistemas y buena parte de lo que sé lo aprendí construyendo proyectos por mi cuenta. Me gusta entender por qué falla algo, dejarlo funcionando y explicarlo con claridad a quien lo va a usar.</p>
+        <p>Quiero entrar a un equipo donde pueda aportar desde el primer día y aprender de gente con más experiencia.</p>
+      </div>
+      <div>
+        <h3>Estudios</h3>
+        <ul class="estudios">
+          <li><b>Ingeniería de Sistemas</b><span class="muted">Corporación Universitaria Latinoamericana (CUL), desde 2024</span></li>
+          <li><b>Estudios previos en Ingeniería</b><span class="muted">Universidad de la Costa (CUC), 2022 a 2023</span></li>
+          <li><b>Cursos</b><span class="muted">Platzi, Fazt Code y Dalto: Git, Linux, Docker, SQL, JavaScript y APIs REST</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <h2>Hablemos</h2>
+    <p class="muted">Escríbeme si tienes una vacante, una práctica o un proyecto en el que pueda ayudar.</p>
+    <a class="correo" href="mailto:juliojeancarlos780@gmail.com">juliojeancarlos780@gmail.com</a>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/jeanncaicedo/">LinkedIn</a></li>
+      <li><a href="https://github.com/JeanCaicedo">GitHub</a></li>
+      <li><a href="Curriculum.pdf" download="CV-Jean-Caicedo.pdf">Descargar CV (PDF)</a></li>
+    </ul>
   </div>
 </section>
-
-<footer class="wrap">
-  <span>&copy; <span id="yr"></span> Jean Carlos Julio Caicedo</span>
-  <span>Barranquilla, Colombia — hecho con código y café</span>
-</footer>
+</main>
+<footer class="pie"><div class="wrap">Jean Caicedo, Barranquilla, Colombia</div></footer>
 
 <script>
-const ROLES={
-  dev:{title:"Desarrollador Fullstack Jr",pitch:"Construyo APIs REST y GraphQL con Node.js, NestJS y Express, con bases de datos MySQL y PostgreSQL. También trabajo con React, Angular, .NET y Spring Boot. Me gusta llevar un proyecto de principio a fin."},
-  soporte:{title:"Técnico de Soporte TI · Help Desk N1",pitch:"Doy soporte remoto y presencial: Windows, impresoras, redes y resolución de incidencias. Tengo paciencia con usuarios no técnicos, documento cada caso y cumplo los tiempos de respuesta."},
-  oficina:{title:"Perfil Administrativo / Oficina",pitch:"Manejo Microsoft 365 y Google Workspace, soy ordenado y con buen trato. Me adapto a tareas administrativas que requieran detalle, organización y comunicación clara."}
-};
-const role=document.getElementById('role'), pitch=document.getElementById('pitch');
-function setRole(r){
-  role.textContent=ROLES[r].title; pitch.textContent=ROLES[r].pitch;
-  document.querySelectorAll('.switch button').forEach(function(b){b.classList.toggle('active',b.dataset.role===r)});
-  document.querySelectorAll('.facet').forEach(function(f){var on=f.dataset.facet===r;f.classList.toggle('spot',on);f.classList.toggle('dim',!on)});
-}
-document.querySelectorAll('.switch button').forEach(function(b){b.addEventListener('click',function(){setRole(b.dataset.role)})});
-setRole('dev');
+(function(){
+  var PERFILES={
+    dev:{cargo:'Desarrollador fullstack junior',texto:document.getElementById('texto').textContent,boton:['Ver proyectos','#proyectos']},
+    soporte:{cargo:'Técnico de soporte TI, mesa de ayuda nivel 1',texto:'Instalo y configuro equipos con Windows, impresoras y redes, y atiendo de forma remota o presencial. Explico cada paso con paciencia a quien no es técnico. Como también programo, busco la causa del problema.',boton:['Ver en qué puedo ayudar','#perfil']},
+    oficina:{cargo:'Auxiliar administrativo con perfil técnico',texto:'Manejo Microsoft 365 y Google Workspace, organizo información y redacto documentos claros. Además resuelvo los problemas de equipos e impresoras que aparecen en cualquier oficina.',boton:['Ver en qué puedo ayudar','#perfil']}
+  };
+  var $=function(s){return document.querySelector(s)}, botones=document.querySelectorAll('[data-perfil][aria-pressed]');
+  var main=$('#contenido'), proyectos=$('#proyectos'), perfil=$('#perfil'), tec=$('#tecnologias');
+  function elegir(p,desdeClic){
+    var d=PERFILES[p];
+    $('#cargo').textContent=d.cargo; $('#texto').textContent=d.texto;
+    $('#principal').textContent=d.boton[0]; $('#principal').setAttribute('href',d.boton[1]);
+    $('#rombo').dataset.perfil=p;
+    botones.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.perfil===p))});
+    document.querySelectorAll('[data-area]').forEach(function(a){a.classList.toggle('activo',a.dataset.area===p)});
+    // En soporte y oficina, "En qué puedo ayudar" va antes que los proyectos.
+    main.insertBefore(perfil,p==='dev'?tec:proyectos);
+    if(desdeClic){var u=new URL(location.href);if(p==='dev')u.searchParams.delete('perfil');else u.searchParams.set('perfil',p);try{history.replaceState(null,'',u)}catch(e){}}
+  }
+  botones.forEach(function(b){b.addEventListener('click',function(){elegir(b.dataset.perfil,true)})});
+  var q=new URLSearchParams(location.search).get('perfil');
+  if(q&&Object.prototype.hasOwnProperty.call(PERFILES,q)&&q!=='dev')elegir(q,false);
 
-var TECH=["Node.js","NestJS","React","Angular","TypeScript",".NET / C#","Spring Boot","PostgreSQL","MySQL","MongoDB","Prisma","GraphQL","Docker","Git","FastAPI","Soporte TI","Redes","Windows"];
-var one="<span>"+TECH.map(function(t){return "<b>"+t+"</b> <em>&#9670;</em>"}).join(" ")+"</span>";
-document.getElementById('track').innerHTML=one+one;
-
-var PROJECTS=[
-  {n:"ConnectHub",d:"Mini red social tipo Twitter/Instagram por fases: backend .NET 8, frontend Angular 18 y SQL Server.",t:["C# / .NET 8","Angular 18","SQL Server"],c:["full"],badge:"Full-stack"},
-  {n:"Distrofy",d:"Marketplace de productos digitales tipo Gumroad: creadores publican y compradores compran con pasarela.",t:["Spring Boot 3","Angular 20","Java 17"],c:["full"],badge:"Full-stack"},
-  {n:"Gestor360",d:"Monorepo de gestión residencial (usuarios, amenidades, reservas, visitas). API NestJS + Prisma sobre PostgreSQL.",t:["NestJS","Prisma","PostgreSQL"],c:["full","api"],badge:"Full-stack"},
-  {n:"chat-app",d:"Chat en tiempo real con salas públicas y privadas, autenticación JWT, historial y notificaciones.",t:["Node.js","Socket.IO","JWT"],c:["full","api"],badge:"Tiempo real"},
-  {n:"barranquilla-ahora",d:"App web con clima y noticias de Barranquilla en tiempo real, consumiendo APIs externas.",t:["React","TypeScript","APIs"],c:["full","front"],badge:"Full-stack"},
-  {n:"Graphql",d:"Servidor GraphQL con Apollo sobre Express, Sequelize y PostgreSQL, con rutas REST paralelas y JWT.",t:["Apollo","GraphQL","PostgreSQL"],c:["api"],badge:""},
-  {n:"Blog-Api-NestJS",d:"API de blog con NestJS 11 y TypeScript, estructurada con buenas prácticas del framework.",t:["NestJS 11","TypeScript"],c:["api"],badge:""},
-  {n:"NestjsCRUD",d:"CRUD de productos con NestJS 10, Prisma y SQLite: DTOs, manejo de errores y testing del CLI.",t:["NestJS 10","Prisma","SQLite"],c:["api"],badge:""},
-  {n:"To-Do-2.0",d:"API REST de tareas con JWT y arquitectura en capas (routes, controllers, services, repositories).",t:["Node.js","MongoDB","JWT"],c:["api"],badge:""},
-  {n:"employees-api-mysql",d:"CRUD de empleados con Node.js, Express y MySQL usando el driver mysql2 directo, sin ORM.",t:["Node.js","Express","MySQL"],c:["api"],badge:""},
-  {n:"Platzi-Play",d:"API REST con Spring Boot 3 y Java 21 integrada con LangChain4j para consumir modelos de OpenAI.",t:["Spring Boot","Java 21","IA"],c:["api"],badge:"IA"},
-  {n:"KODAY",d:"Landing de una agencia creativa ficticia como práctica de animaciones web con GSAP sobre Next.js.",t:["Next.js","GSAP","TypeScript"],c:["front"],badge:""},
-  {n:"FakeStore",d:"Tienda web en JavaScript vanilla que consume la Fake Store API: catálogo, carrito, favoritos y login.",t:["JavaScript","CSS3","API"],c:["front"],badge:""},
-  {n:"POKEDEX",d:"Pokédex en JavaScript vanilla que consume la PokéAPI para listar y filtrar Pokémon por tipo.",t:["JavaScript","PokéAPI"],c:["front"],badge:""},
-  {n:"Software-TripleAAA",d:"App de escritorio en Java Swing: gestión de clientes y facturas de una empresa de servicios públicos.",t:["Java","Swing","NetBeans"],c:["desktop"],badge:""},
-  {n:"Actividad-Java-EstructuraDatos",d:"Gestor de recibos de agua en Java con interfaz JOptionPane (asignatura Estructura de Datos).",t:["Java","Swing"],c:["desktop"],badge:""},
-  {n:"USOS-BD",d:"Prácticas de SQL sobre la base Northwind con SQLiteStudio: una chuleta personal de comandos.",t:["SQL","SQLite"],c:["data"],badge:""},
-  {n:"Aprendiendo-DiagramsBD",d:"Diseño de diagramas entidad-relación y fundamentos de normalización de bases de datos.",t:["Modelado ER","SQL"],c:["data"],badge:""}
-];
-var grid=document.getElementById('projects');
-function render(f){
-  grid.innerHTML="";
-  var i=0;
-  PROJECTS.filter(function(p){return f==="all"||p.c.indexOf(f)>-1}).forEach(function(p){
-    i++; var a=document.createElement('a');
-    a.href="https://github.com/JeanCaicedo/"+p.n; a.target="_blank"; a.rel="noopener"; a.className="proj rv in";
-    a.innerHTML='<div class="top"><span class="idx">P-'+String(i).padStart(2,'0')+'</span>'+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'</div>'+
-      '<h4>'+p.n+'<span class="ar">&#8599;</span></h4>'+
-      '<p>'+p.d+'</p>'+
-      '<div class="tags">'+p.t.map(function(x){return '<span class="t">'+x+'</span>'}).join("")+'</div>';
-    grid.appendChild(a);
+  $('#tema').addEventListener('click',function(){
+    var r=document.documentElement, oscuro=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme=oscuro?'light':'dark';
+    try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}
   });
-}
-render("all");
-document.querySelectorAll('#filters button').forEach(function(b){b.addEventListener('click',function(){
-  document.querySelectorAll('#filters button').forEach(function(x){x.classList.remove('active')});
-  b.classList.add('active'); render(b.dataset.f);
-})});
-
-document.getElementById('yr').textContent=new Date().getFullYear();
-(function(){var b=new Date(2000,0,1),t=new Date(),a=t.getFullYear()-b.getFullYear();var m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;['edadHero','edadFicha','edadAbout'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=a;});})();
-
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-
-var secs=Array.prototype.slice.call(document.querySelectorAll('section[id],header[id]'));
-var links=Array.prototype.slice.call(document.querySelectorAll('.tracker a'));
-var prog=document.getElementById('prog');
-function onScroll(){
-  var h=document.documentElement;
-  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
-  var cur=secs[0].id;
-  secs.forEach(function(s){if(s.getBoundingClientRect().top<=160)cur=s.id});
-  if(h.scrollTop+h.clientHeight>=h.scrollHeight-4)cur=secs[secs.length-1].id;
-  links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==="#"+cur)});
-}
-addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
 </script>
 </body>
 </html>
