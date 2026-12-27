@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-CO" data-hora="tarde">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada | Jean Caicedo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/images/icono.png" type="image/png" sizes="192x192">
+<script>
+// El mismo cielo de la portada: el elegido en la sesión o el de la hora de Barranquilla.
+(function(r){
+  var H=['amanecer','dia','tarde','noche'],q,h;
+  try{q=sessionStorage.getItem('hora')}catch(e){}
+  if(H.indexOf(q)<0){h=+new Intl.DateTimeFormat('en-GB',{timeZone:'America/Bogota',hour:'2-digit',hourCycle:'h23'}).format(new Date());q=h<5?'noche':h<7?'amanecer':h<17?'dia':h<19?'tarde':'noche'}
+  r.dataset.hora=q;
+})(document.documentElement);
+</script>
+<style>
+@font-face{font-family:Rufina;src:url(/cielo/fuentes/rufina.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(/cielo/fuentes/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
+[data-hora=amanecer]{--c:#1f4a63 0%,#2a5f74 38%,#3a6f7d 74%,#93b5b3 88%,#efd9b4 100%;--nube:url(/cielo/nubes/amanecer-tras-m.avif);--isla:url(/cielo/cuarto/vacio-amanecer.webp)}
+[data-hora=dia]{--c:#07458f 0%,#0c57a8 40%,#1a6cbf 76%,#5aa7e0 100%;--nube:url(/cielo/nubes/dia-tras-m.avif);--isla:url(/cielo/cuarto/vacio-dia.webp)}
+[data-hora=tarde]{--c:#06303f 0%,#0d4a5c 40%,#256a78 74%,#6c969a 88%,#e2b690 100%;--nube:url(/cielo/nubes/tarde-tras-m.avif);--isla:url(/cielo/cuarto/vacio-tarde.webp)}
+[data-hora=noche]{--c:#040b1c 0%,#08182f 36%,#112c4c 70%,#2c5272 100%;--nube:url(/cielo/nubes/noche-tras-m.avif);--isla:url(/cielo/cuarto/vacio-noche.webp)}
+*{box-sizing:border-box;margin:0}
+body{color:#fff}
+main{min-height:100svh;display:grid;place-content:center;justify-items:center;padding:24px 24px 14svh;overflow-x:clip;text-align:center;background:linear-gradient(to bottom in oklab,var(--c)) no-repeat;font:450 1.125rem/1.5 "Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.cuarto{position:relative;width:calc(var(--a,.6)*500px);height:calc(var(--a,.6)*404px);background:var(--isla) 0 0/100% 100%;image-rendering:pixelated}
+.cuarto::before{content:"";position:absolute;z-index:-1;width:120%;aspect-ratio:1400/923;left:34%;top:-12%;background:var(--nube) 0 0/100% 100%}
+h1{font:400 clamp(2.25rem,6.4vw,4.25rem)/1.04 Rufina,Georgia,serif;letter-spacing:-.03em;margin-top:12px;text-wrap:balance}
+p{margin-top:.9em;max-width:27em;text-wrap:balance}
+a{display:inline-block;margin-top:26px;padding:12px 26px 14px;border-radius:99px;background:#fff;color:#13303c;font-weight:500;text-decoration:none;transition:background .25s}
+a:hover{background:#ffe9c4}
+a:focus-visible{outline:2px solid #ffd98c;outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<div class="cuarto" role="img" aria-label="El cuarto de la portada, vacío"></div>
+<script>
+// el cuarto a un número entero de pixeles de pantalla por pixel de arte
+(window.onresize=function(){var d=devicePixelRatio||1,r=document.documentElement;r.style.setProperty('--a',Math.max(1,Math.floor(Math.min(r.clientWidth,r.clientHeight*.52/.808)*d/500))/d)})();
+</script>
+<h1>Esta página no existe</h1>
+<p>Puede que el enlace esté mal escrito o que la página haya cambiado de lugar.</p>
+<a href="/">Volver al inicio</a>
+</main>
+</body>
+</html>
