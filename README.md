@@ -6,11 +6,11 @@ Es una sola página en HTML, CSS y JavaScript, sin frameworks ni compilación.
 
 ## Qué incluye
 
-- **Selector de perfil** (Desarrollo, Soporte TI, Oficina). Cambia el mensaje, el orden de las secciones y la cara iluminada del rombo.
-- **Enlace directo a cada perfil**: `/?perfil=soporte` y `/?perfil=oficina`.
+- **Cuarto en pixel art**: cada objeto lleva a una sección. Con teclado o puntero se ven los diez nombres.
+- **Cuatro horas del día**, según la hora de Barranquilla o elegidas con el control. De noche toda la página es oscura. `/?hora=noche` fija una hora (`amanecer`, `dia`, `tarde`, `noche`).
+- **Enlace directo a cada perfil**: `/?perfil=soporte` y `/?perfil=oficina` cambian la frase de la portada y muestran primero ese perfil.
 - **Proyectos con capturas** hechas con datos de ejemplo.
-- **Tema claro y oscuro**, según el sistema o elegido con el botón.
-- Funciona sin JavaScript y respeta `prefers-reduced-motion`.
+- Funciona sin JavaScript, respeta `prefers-reduced-motion` y se puede imprimir.
 
 ## Verlo en local
 
@@ -26,11 +26,16 @@ Abre <http://localhost:8000>.
 
 ```
 index.html          Página completa
+404.html            Página para enlaces que no existen
 Curriculum.pdf      CV descargable
-fonts/              Tipografía Archivo (licencia OFL incluida)
-images/             Icono, imagen para compartir y capturas de proyectos
+cielo/cuarto/       Pixel art del cuarto, los objetos, los cartuchos y los libros
+cielo/nubes/        Nubes ya teñidas para cada hora (-m para el teléfono)
+cielo/proyectos/    Capturas de los proyectos (-m para el teléfono, 1x y 2x)
+cielo/fuentes/      Tipografías Rufina y Host Grotesk
+cielo/creditos.txt  Origen de las fotos de nubes
+images/             Icono e imagen para compartir
 ```
 
 ## Licencia
 
-Código bajo licencia MIT. La tipografía Archivo usa la licencia SIL OFL 1.1.
+Código bajo licencia MIT. Las tipografías Rufina y Host Grotesk usan la licencia SIL OFL 1.1.
