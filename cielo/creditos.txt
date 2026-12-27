@@ -1,0 +1,35 @@
+Origen de las nubes de cielo/nubes/
+Las capas son composiciones propias hechas a partir de fotografías en dominio público o CC0.
+De cada foto se separó la nube del cielo (mate calculado contra el azul ajustado del cielo),
+se llevó a gris, se reiluminó y se tiñó con el color de cada hora. Los archivos -m son para el teléfono.
+Licencias comprobadas en la página de cada archivo de Wikimedia Commons el 2026-12-26.
+Ninguna exige atribución.
+
+1. BlueSkyWhiteClouds17.jpg
+   Autor: Raysonho @ Open Grid Scheduler / Grid Engine. Licencia: CC0 1.0
+   https://commons.wikimedia.org/wiki/File:BlueSkyWhiteClouds17.jpg
+   Uso: *-lejos, vineta-dia
+
+2. DreamWorks! (28590303480).jpg
+   Autor: Sunny Prince (Flickr). Licencia: dominio público, Public Domain Mark puesta por el autor
+   y revisada por FlickreviewR 2 el 2024-04-21
+   https://commons.wikimedia.org/wiki/File:DreamWorks!_(28590303480).jpg
+   Uso: *-cerca, vineta-tarde
+
+3. Cumulus fractus and Altostratus Turquoise Place Park Wavell Heights P1430200.jpg
+   Autor: John Robert McPherson. Licencia: CC0 1.0
+   https://commons.wikimedia.org/wiki/File:Cumulus_fractus_and_Altostratus_Turquoise_Place_Park_Wavell_Heights_P1430200.jpg
+   Uso: *-tras, vineta-amanecer
+
+4. Individual Cloud.jpg
+   Autor: Ian Rastall. Licencia: CC0 1.0
+   https://commons.wikimedia.org/wiki/File:Individual_Cloud.jpg
+   Uso: *-frente
+
+5. Baltic Sea (Unsplash).jpg
+   Autor: Stefan Gessert (buerosiebzehn). Licencia: CC0 1.0 (publicada en Unsplash en 2016, antes del cambio de licencia de 2017)
+   https://commons.wikimedia.org/wiki/File:Baltic_Sea_(Unsplash).jpg
+   Uso: solo como textura de velo-*, niebla de los bancos y borde de las viñetas
+
+El cuarto, los muebles, los cartuchos y los libros de cielo/cuarto/ son pixel art propio.
+Las tipografías Rufina y Host Grotesk usan la licencia SIL OFL 1.1 (fuentes/OFL.txt).
