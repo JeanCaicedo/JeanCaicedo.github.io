@@ -115,7 +115,8 @@ img{display:block;max-width:none}
 .n-lejos .nube{aspect-ratio:2/1;background-image:var(--lejos)}
 .n-cerca .nube{aspect-ratio:1800/702;background-image:var(--cerca)}
 .velo .nube,.velo-alto .nube{height:100%;background-image:var(--velo),linear-gradient(var(--fondo0) 74%,var(--fondo) 97%)}
-#inicio{--a:1;--f:min(15.2vw,29svh);--ty:max(56px,calc(77.5svh - var(--f)*.8 - var(--a)*395px - 42px));--ix:calc(50vw - var(--a)*250px - var(--f)*.786);--baja:22.5svh;--crece:min(var(--alto)*.6,28svh);--alto:min(29vw,480px);
+/* --crece: la nube de adelante sube hasta donde termina el gancho de la J (0,15 de la letra bajo su caja), nunca más */
+#inicio{--a:1;--lema:clamp(1.0625rem,1.55vw,1.5rem);--f:min(15.2vw,29svh);--ty:max(56px,calc(77.5svh - var(--f)*.8 - var(--a)*395px - 42px));--ix:calc(50vw - var(--a)*250px - var(--f)*.786);--baja:22.5svh;--crece:min(var(--alto)*.6,28svh,var(--baja) + var(--lema)*2.3 - var(--f)*.15);--alto:min(29vw,480px);
  height:calc(100svh + var(--alto));
  background-image:var(--e),linear-gradient(to bottom in oklab,var(--c));background-size:100% 100svh,100% calc(100svh + var(--alto)*.36 + var(--mas,0px));background-repeat:no-repeat}
 :root[data-hora=noche] #inicio{background-size:100% 100svh,100% 100svh,100% 100svh,100% 100svh,100% 100svh,100% 100svh,100% 100svh,100% 100svh,100% 100svh,100% 100svh,100% 100svh,100% calc(100svh + var(--alto)*.36)}
@@ -125,7 +126,7 @@ img{display:block;max-width:none}
 .n-frente{--an:clamp(150px,min(23vw,36svh),440px);z-index:3;width:var(--an);left:min(50% - var(--f)*3.08,var(--ix) - var(--an)*.84);top:29svh}
 .nombre{position:absolute;z-index:4;inset-inline:0;bottom:calc(var(--alto) + var(--baja));text-align:center;pointer-events:none}
 .nombre h1{font-size:var(--f);line-height:.86;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 .03em .16em rgb(4 30 42/.3)}
-.nombre p{margin-top:.95em;font-size:clamp(1.0625rem,1.55vw,1.5rem);line-height:1.35;font-weight:450;letter-spacing:-.005em;text-wrap:balance}
+.nombre p{margin-top:.95em;font-size:var(--lema);line-height:1.35;font-weight:450;letter-spacing:-.005em;text-wrap:balance}
 .n-lejos{z-index:5;width:max(118vw,1000px);left:-4vw;top:calc(100svh - var(--alto)*.46)}
 .n-cerca{z-index:6;width:max(118vw,1000px);left:-17vw;top:calc(100svh - var(--crece))}
 .n-paso{z-index:5;width:clamp(150px,21vw,400px);right:-5vw;bottom:calc(var(--alto) + 19.5svh)}
@@ -155,8 +156,8 @@ img{display:block;max-width:none}
 .ob span{position:absolute;left:calc(var(--ex)*var(--a)*1px);top:calc(var(--ey)*var(--a)*1px);transform:translate(-50%,-50%);white-space:nowrap;padding:0 7px;height:18px;border-radius:99px;background:#103643;color:#fff7ea;font-size:.7188rem;line-height:17px;font-weight:500;letter-spacing:.005em;box-shadow:0 0 0 1px rgb(255 247 234/.42),0 4px 10px -4px rgb(3 24 34/.6);opacity:0;transition:opacity .2s,background .2s,color .2s}
 .ob.fijo span,.isla:hover .ob span,.isla:focus-within .ob span{opacity:1}
 .ob.fijo span{pointer-events:auto}
-/* el teléfono queda detrás de la mata: una línea corta lo une con su nombre */
-.ob[href="#connecthub"] span::after{content:"";position:absolute;left:calc(100% - 7px);top:calc(100% - 3px);width:calc(var(--a)*17px);height:1px;background:#fff7ea;transform-origin:0 0;rotate:32deg}
+/* el teléfono queda detrás de la mata: una línea va del centro del nombre al punto 15,22 del objeto, que es el teléfono */
+.ob[href="#connecthub"]::after{content:"";position:absolute;z-index:-1;left:calc(var(--ex)*var(--a)*1px);top:calc(var(--ey)*var(--a)*1px);width:calc(hypot(15 - var(--ex),22 - var(--ey))*var(--a)*1px);height:1px;background:#fff7ea;transform-origin:0 0;rotate:atan2(22 - var(--ey),15 - var(--ex))}
 .ob:hover,.ob:focus-visible{z-index:200!important;outline:none}
 .ob:hover::before,.ob:focus-visible::before{opacity:1}
 .ob:hover span,.ob:focus-visible span{background:#fff7ea;color:#103643}
@@ -167,7 +168,7 @@ img{display:block;max-width:none}
 }
 @media(min-width:1700px){.isla .ob span{font-size:.8125rem;height:21px;line-height:20px;padding-inline:9px}}
 @media(min-width:2200px){.isla .ob span{font-size:1rem;height:26px;line-height:25px;padding-inline:11px}}
-.mini .ob:not(:hover):not(:focus-visible) span{opacity:0!important}
+.mini .ob:not(:hover):not(:focus-visible) span,.mini .ob:not(:hover):not(:focus-visible)::after{opacity:0!important}
 
 /* control de la hora */
 .hora{position:absolute;z-index:41;left:var(--borde);top:24px;display:none;align-items:center;gap:14px;border:0;padding:0;font-size:.875rem;font-weight:500;color:#fff}
@@ -210,6 +211,7 @@ img{display:block;max-width:none}
 .cuatro{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:44px}
 .cuatro a{display:block;text-decoration:none;padding:11px 22px 12px;border-radius:99px;background:var(--ficha);font-weight:500;font-size:.9688rem;line-height:1.35;transition:background .25s}
 .cuatro a:hover{background:var(--ficha2)}
+.cuatro small{margin-left:.35em;font-size:.9063rem;font-weight:400;color:var(--media)}
 .nota{margin-top:20px;font-size:.9063rem;color:var(--tenue)}
 
 /* ---- proyectos ---- */
@@ -218,12 +220,13 @@ img{display:block;max-width:none}
 .lamina::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(19 48 60/.08)}
 .lamina img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--s)}
 .proy:hover .lamina img{transform:scale(1.025)}
-:root[data-hora=noche] .lamina{background:#9fb0c4;box-shadow:0 50px 80px -50px #000}
-:root[data-hora=noche] .lamina::after{background:linear-gradient(160deg,#c9d8f2,#8ba1cb);mix-blend-mode:multiply;box-shadow:none}
+:root[data-hora=noche] .lamina{background:#c4c6c8;box-shadow:0 50px 80px -50px #000}
+/* las apps sin tema oscuro solo bajan de brillo: conservan sus colores */
+:root[data-hora=noche] .lamina::after{background:rgb(8 10 14/.2);box-shadow:none}
 /* las dos apps con tema oscuro lo usan de noche; la versión oculta es diferida y no se descarga */
 :root:not([data-hora=noche]) .noc,:root[data-hora=noche] .noc+picture{display:none}
 :root[data-hora=noche] .lamina:has(.noc){background:#11171a}
-:root[data-hora=noche] .lamina:has(.noc)::after{background:linear-gradient(160deg,rgb(130 170 230/.13),rgb(130 170 230/.03));mix-blend-mode:normal;box-shadow:inset 0 0 0 1px rgb(205 225 245/.14)}
+:root[data-hora=noche] .lamina:has(.noc)::after{background:linear-gradient(160deg,rgb(130 170 230/.13),rgb(130 170 230/.03));box-shadow:inset 0 0 0 1px rgb(205 225 245/.14)}
 .ir::before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:var(--r);border-radius:clamp(18px,2.2vw,30px)}
 .dice,.hecho{z-index:1}
 .vineta{position:relative;display:grid;place-items:center;pointer-events:none}
@@ -386,8 +389,10 @@ img{display:block;max-width:none}
 @media(min-width:641px) and (max-width:820px) and (orientation:portrait){.n-frente{left:-22vw;top:33svh}.n-tras{left:34%;top:0}.nombre p{font-size:1.375rem}}
 @media(max-width:640px){
  body{font-size:1rem}
- .abre{text-align:left}.cuatro{justify-content:flex-start;gap:8px;margin-top:28px}.cuatro a{padding:10px 17px 11px}
- .abre h2{margin-inline:0}.nota{margin-top:16px}
+ #inicio{--alto:max(56vw,230px)}
+ .abre{text-align:left;padding-bottom:40px}.cuatro{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}.cuatro a{padding:9px 14px 10px;border-radius:16px;font-size:.9063rem}
+ .cuatro small{display:block;margin:0;font-size:.875rem}
+ .abre h2{margin-inline:0;font-size:1.8125rem}.nota{margin-top:16px}
  .ancho,.alto{--r:400/340;grid-template-columns:minmax(0,1fr)}
  .proy .vineta{--u:var(--u2);width:220px;margin:-92px 0 -10px -26px}
  .espejo .vineta,.baja .vineta{margin:-92px -26px -10px auto}
@@ -526,9 +531,9 @@ img{display:block;max-width:none}
 
 <section id="proyectos" aria-labelledby="t-pro">
 <div class="w abre">
-  <h2 id="t-pro" class="tinta">Construyo aplicaciones web completas, desde la base de datos hasta la pantalla. Estas son cuatro, cada una con una tecnología de servidor distinta.</h2>
-  <ul class="cuatro"><li><a href="#connecthub">ConnectHub</a></li><li><a href="#asistente">Asistente de finanzas con IA</a></li><li><a href="#distrofy">Distrofy</a></li><li><a href="#sgpr">SGPR</a></li></ul>
-  <p class="nota">El código está en GitHub. Las capturas usan datos de ejemplo.</p>
+  <h2 id="t-pro" class="tinta">Construyo aplicaciones web desde la base de datos hasta la pantalla. Estas cuatro usan tecnologías de servidor distintas.</h2>
+  <ul class="cuatro"><li><a href="#connecthub">ConnectHub <small>ASP.NET Core</small></a></li><li><a href="#asistente">Asistente de finanzas <small>FastAPI</small></a></li><li><a href="#distrofy">Distrofy <small>Spring Boot</small></a></li><li><a href="#sgpr">SGPR <small>Express</small></a></li></ul>
+  <p class="nota">El código está en GitHub y las cuatro tienen pruebas automáticas. Las capturas usan datos de ejemplo.</p>
 </div>
 
 <div class="w">
