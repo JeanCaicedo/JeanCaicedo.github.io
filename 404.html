@@ -13,6 +13,7 @@
   try{q=sessionStorage.getItem('hora')}catch(e){}
   if(H.indexOf(q)<0){h=+new Intl.DateTimeFormat('en-GB',{timeZone:'America/Bogota',hour:'2-digit',hourCycle:'h23'}).format(new Date());q=h<5?'noche':h<7?'amanecer':h<17?'dia':h<19?'tarde':'noche'}
   r.dataset.hora=q;
+  var i=new Image();i.onerror=function(){var e=document.querySelector('style');e.textContent=e.textContent.replace(/-m\.avif/g,'.webp')};i.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJ21kYXQSAAoIGAAGyAhoNCAyER/3h4UVwAAsAAAgkDWTv53G';
 })(document.documentElement);
 </script>
 <style>
@@ -24,7 +25,7 @@
 [data-hora=noche]{--c:#040b1c 0%,#08182f 36%,#112c4c 70%,#2c5272 100%;--nube:url(/cielo/nubes/noche-tras-m.avif);--isla:url(/cielo/cuarto/vacio-noche.webp)}
 *{box-sizing:border-box;margin:0}
 body{color:#fff}
-main{min-height:100svh;display:grid;place-content:center;justify-items:center;padding:24px 24px 14svh;overflow-x:clip;text-align:center;background:linear-gradient(to bottom in oklab,var(--c)) no-repeat;font:450 1.125rem/1.5 "Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{isolation:isolate;min-height:100svh;display:grid;place-content:center;justify-items:center;padding:24px 24px 14svh;overflow-x:clip;text-align:center;background:linear-gradient(to bottom in oklab,var(--c)) no-repeat;font:450 1.125rem/1.5 "Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .cuarto{position:relative;width:calc(var(--a,.6)*500px);height:calc(var(--a,.6)*404px);background:var(--isla) 0 0/100% 100%;image-rendering:pixelated}
 .cuarto::before{content:"";position:absolute;z-index:-1;width:120%;aspect-ratio:1400/923;left:34%;top:-12%;background:var(--nube) 0 0/100% 100%}
 h1{font:400 clamp(2.25rem,6.4vw,4.25rem)/1.04 Rufina,Georgia,serif;letter-spacing:-.03em;margin-top:12px;text-wrap:balance}

@@ -29,8 +29,8 @@ index.html          Página completa
 404.html            Página para enlaces que no existen
 Curriculum.pdf      CV descargable
 cielo/cuarto/       Pixel art del cuarto, los objetos, los cartuchos y los libros
-cielo/nubes/        Nubes ya teñidas para cada hora (-m para el teléfono)
-cielo/proyectos/    Capturas de los proyectos (-m para el teléfono, 1x y 2x)
+cielo/nubes/        Nubes ya teñidas para cada hora en AVIF (-m para el teléfono), con copia en WebP para Safari anterior a iOS 16
+cielo/proyectos/    Capturas de los proyectos (-m para el teléfono, -noche con el tema oscuro, 1x y 2x)
 cielo/fuentes/      Tipografías Rufina y Host Grotesk
 cielo/creditos.txt  Origen de las fotos de nubes
 images/             Icono e imagen para compartir

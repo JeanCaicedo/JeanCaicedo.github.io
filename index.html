@@ -26,13 +26,15 @@
 </script>
 <script>
 // La hora de Barranquilla decide el cielo. ?hora=noche la fija; la elegida a mano dura lo que dure la sesión.
-var HORAS=['amanecer','dia','tarde','noche'],BARRA={amanecer:'#1f4a63',dia:'#07458f',tarde:'#06303f',noche:'#040b1c'},HORA;
+var HORAS=['amanecer','dia','tarde','noche'],BARRA={amanecer:'#1f4a63',dia:'#07458f',tarde:'#06303f',noche:'#040b1c'},HORA,NUBE='.avif';
 (function(r){
   var q=new URLSearchParams(location.search).get('hora'),h;
   if(HORAS.indexOf(q)<0)try{q=sessionStorage.getItem('hora')}catch(e){}
   if(HORAS.indexOf(q)<0){h=+new Intl.DateTimeFormat('en-GB',{timeZone:'America/Bogota',hour:'2-digit',hourCycle:'h23'}).format(new Date());q=h<5?'noche':h<7?'amanecer':h<17?'dia':h<19?'tarde':'noche'}
   HORA=r.dataset.hora=q;r.classList.add('js');
   document.querySelector('[name=theme-color]').content=BARRA[q];
+  // Safari anterior a iOS 16 no abre AVIF: si esta muestra falla, las nubes se piden en WebP, en un solo tamaño.
+  var i=new Image();i.onerror=function(){NUBE='.webp';var e=document.querySelector('style');e.textContent=e.textContent.replace(/(-m)?\.avif/g,NUBE)};i.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJ21kYXQSAAoIGAAGyAhoNCAyER/3h4UVwAAsAAAgkDWTv53G';
 })(document.documentElement);
 </script>
 <style>
@@ -180,9 +182,9 @@ img{display:block;max-width:none}
 .hora label:has(:checked) span{position:static;width:auto;height:auto;clip-path:none}
 .hora label:has(:focus-visible){outline:2px solid #ffd98c;outline-offset:3px}
 .hora time{font-variant-numeric:tabular-nums}
+.sinreloj .hora time{display:none}
 
 @media(prefers-reduced-motion:no-preference){
-.sinreloj .hora time{display:none}
  .js .flota{animation:flota 10s step-end infinite}
  .abanico{animation:gira .42s steps(4) infinite}
  .p>.nube{animation:deriva 90s ease-in-out infinite alternate}
@@ -218,13 +220,13 @@ img{display:block;max-width:none}
 .proy:hover .lamina img{transform:scale(1.025)}
 :root[data-hora=noche] .lamina{background:#9fb0c4;box-shadow:0 50px 80px -50px #000}
 :root[data-hora=noche] .lamina::after{background:linear-gradient(160deg,#c9d8f2,#8ba1cb);mix-blend-mode:multiply;box-shadow:none}
-.ir::before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:var(--r);border-radius:clamp(18px,2.2vw,30px)}
-.dice,.hecho{z-index:1}
-.vineta{position:relative;display:grid;place-items:center;pointer-events:none}
 /* las dos apps con tema oscuro lo usan de noche; la versión oculta es diferida y no se descarga */
 :root:not([data-hora=noche]) .noc,:root[data-hora=noche] .noc+picture{display:none}
 :root[data-hora=noche] .lamina:has(.noc){background:#11171a}
 :root[data-hora=noche] .lamina:has(.noc)::after{background:linear-gradient(160deg,rgb(130 170 230/.13),rgb(130 170 230/.03));mix-blend-mode:normal;box-shadow:inset 0 0 0 1px rgb(205 225 245/.14)}
+.ir::before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:var(--r);border-radius:clamp(18px,2.2vw,30px)}
+.dice,.hecho{z-index:1}
+.vineta{position:relative;display:grid;place-items:center;pointer-events:none}
 .vineta>*{grid-area:1/1}
 .aire{width:100%;aspect-ratio:800/544;background-size:100% 100%}
 .a-dia{background-image:url(cielo/nubes/vineta-dia.avif)}.a-tarde{background-image:url(cielo/nubes/vineta-tarde.avif)}.a-amanecer{background-image:url(cielo/nubes/vineta-amanecer.avif)}
@@ -474,11 +476,11 @@ img{display:block;max-width:none}
       ty=Math.max(h<760?50:62,base-f*.8-395*a-42);
       var monta=ty+404*a-(base-f*.8-42)-26*a;            // cuánto se mete la punta de la isla en el nombre
       if(monta>0){var baja=Math.min(monta,h*.028);base+=baja;f-=Math.min((monta-baja)/.8,f*.12)}
-    }else{
-      f=Math.min(w*.265,h*.165);
       // en 1920 x 1080 el cuarto se ve pequeño: si cabe con un pixel entero más, crece y el nombre baja hasta que solo lo toca la punta
       var mayor=a+1/d,letra=h*.208,sobra=h*.9-404*mayor-letra*.71;
       if(!suave&&a*500<w*.3&&mayor*500<w*.55&&sobra>=0){a=mayor;f=letra;ty=sobra/2;base=h*.9-ty;crece=h*.139+'px';mas=h*.187+'px'}
+    }else{
+      f=Math.min(w*.265,h*.165);
       a=Math.max(1,Math.floor(Math.min(w,h*.45/.808)*d/500))/d;
       if(a*500>w*1.03){a=w*.92/500;suave=true}
       var techo=w>640?112:96,fin=h*.85,libre=fin-techo-404*a-1.74*f-52;
@@ -643,10 +645,10 @@ img{display:block;max-width:none}
   }
   var pedido=0;
   function cambia(h){
-    var de=HORA,m=innerWidth<=820?'-m':'',yo=++pedido;
+    var de=HORA,m=innerWidth<=820&&NUBE==='.avif'?'-m':'',yo=++pedido;
     try{sessionStorage.setItem('hora',h)}catch(e){}
-    var fotos=['tras','frente','lejos','cerca'].map(function(n){return trae('cielo/nubes/'+h+'-'+n+m+'.avif')});
-    fotos.push(trae('cielo/cuarto/isla-'+h+'.webp'),trae('cielo/nubes/velo-'+(h==='noche'?'noche':'claro')+m+'.avif'));
+    var fotos=['tras','frente','lejos','cerca'].map(function(n){return trae('cielo/nubes/'+h+'-'+n+m+NUBE)});
+    fotos.push(trae('cielo/cuarto/isla-'+h+'.webp'),trae('cielo/nubes/velo-'+(h==='noche'?'noche':'claro')+m+NUBE));
     if(!quieto.matches)fotos.push(trae('cielo/cuarto/luz.webp'));
     Promise.race([Promise.all(fotos),new Promise(function(ok){setTimeout(ok,3000)})]).then(function(){
       if(yo!==pedido||h===HORA)return;
