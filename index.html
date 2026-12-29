@@ -26,12 +26,17 @@
 </script>
 <script>
 // La hora de Barranquilla decide el cielo. ?hora=noche la fija; la elegida a mano dura lo que dure la sesión.
-var HORAS=['amanecer','dia','tarde','noche'],BARRA={amanecer:'#1f4a63',dia:'#07458f',tarde:'#06303f',noche:'#040b1c'},HORA,NUBE='.avif';
+var HORAS=['amanecer','dia','tarde','noche'],BARRA={amanecer:'#1f4a63',dia:'#07458f',tarde:'#06303f',noche:'#040b1c'},HORA,MOV,SEGURO,NUBE='.avif';
 (function(r){
   var q=new URLSearchParams(location.search).get('hora'),h;
   if(HORAS.indexOf(q)<0)try{q=sessionStorage.getItem('hora')}catch(e){}
   if(HORAS.indexOf(q)<0){h=+new Intl.DateTimeFormat('en-GB',{timeZone:'America/Bogota',hour:'2-digit',hourCycle:'h23'}).format(new Date());q=h<5?'noche':h<7?'amanecer':h<17?'dia':h<19?'tarde':'noche'}
   HORA=r.dataset.hora=q;r.classList.add('js');
+  // Movimiento: manda lo que la persona eligió en la página; si no ha elegido, lo que pide su sistema.
+  try{MOV=localStorage.getItem('movimiento')}catch(e){}
+  MOV=MOV?MOV==='si':!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(MOV)r.classList.add('mov');
+  if(MOV&&!location.hash){r.classList.add('llega');SEGURO=setTimeout(function(){r.classList.remove('llega')},6000)} // si algo falla, el cuarto aparece igual
   document.querySelector('[name=theme-color]').content=BARRA[q];
   // Safari anterior a iOS 16 no abre AVIF: si esta muestra falla, las nubes se piden en WebP, en un solo tamaño.
   var i=new Image();i.onerror=function(){NUBE='.webp';var e=document.querySelector('style');e.textContent=e.textContent.replace(/(-m)?\.avif/g,NUBE)};i.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAHwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAJ21kYXQSAAoIGAAGyAhoNCAyER/3h4UVwAAsAAAgkDWTv53G';
@@ -48,10 +53,10 @@ var HORAS=['amanecer','dia','tarde','noche'],BARRA={amanecer:'#1f4a63',dia:'#074
 :root[data-hora=noche]{--fondo:#0b1a2c;--fondo0:rgb(11 26 44/0);--tinta:#e8eff7;--media:#b3c4d6;--tenue:#94a8bd;--ficha:#162c44;--ficha2:#213d5a;--boton:#cfe0ef;--boton2:#fff;--coral:#ff9c82;--espera:#8297ab;
  --velo:url(cielo/nubes/velo-noche.avif);color-scheme:dark}
 /* cada cielo: degradado, color del horizonte y nubes ya teñidas */
-[data-hora=amanecer]{--c:#1f4a63 0%,#2a5f74 38%,#3a6f7d 68%,#93b5b3 77%,#efd9b4 88%,#f9e6c4 100%;--cb:#f9e6c4;--tras:url(cielo/nubes/amanecer-tras.avif);--frente:url(cielo/nubes/amanecer-frente.avif);--lejos:url(cielo/nubes/amanecer-lejos.avif);--cerca:url(cielo/nubes/amanecer-cerca.avif)}
-[data-hora=dia]{--c:#07458f 0%,#0c57a8 36%,#1a6cbf 66%,#5aa7e0 82%,#c2e3f6 100%;--cb:#c2e3f6;--tras:url(cielo/nubes/dia-tras.avif);--frente:url(cielo/nubes/dia-frente.avif);--lejos:url(cielo/nubes/dia-lejos.avif);--cerca:url(cielo/nubes/dia-cerca.avif)}
-[data-hora=tarde]{--c:#06303f 0%,#0d4a5c 34%,#256a78 64%,#6c969a 76%,#e2b690 87%,#fbd3a4 100%;--cb:#fbd3a4;--tras:url(cielo/nubes/tarde-tras.avif);--frente:url(cielo/nubes/tarde-frente.avif);--lejos:url(cielo/nubes/tarde-lejos.avif);--cerca:url(cielo/nubes/tarde-cerca.avif)}
-[data-hora=noche]{--c:#040b1c 0%,#08182f 36%,#112c4c 64%,#2c5272 100%;--cb:#2c5272;--tras:url(cielo/nubes/noche-tras.avif);--frente:url(cielo/nubes/noche-frente.avif);--lejos:url(cielo/nubes/noche-lejos.avif);--cerca:url(cielo/nubes/noche-cerca.avif)}
+[data-hora=amanecer]{--vida:url(cielo/cuarto/vida-amanecer.webp);--muebles:url(cielo/cuarto/muebles-amanecer.webp);--vacio:url(cielo/cuarto/vacio-amanecer.webp);--c:#1f4a63 0%,#2a5f74 38%,#3a6f7d 68%,#93b5b3 77%,#efd9b4 88%,#f9e6c4 100%;--cb:#f9e6c4;--tras:url(cielo/nubes/amanecer-tras.avif);--frente:url(cielo/nubes/amanecer-frente.avif);--lejos:url(cielo/nubes/amanecer-lejos.avif);--cerca:url(cielo/nubes/amanecer-cerca.avif)}
+[data-hora=dia]{--vida:url(cielo/cuarto/vida-dia.webp);--muebles:url(cielo/cuarto/muebles-dia.webp);--vacio:url(cielo/cuarto/vacio-dia.webp);--c:#07458f 0%,#0c57a8 36%,#1a6cbf 66%,#5aa7e0 82%,#c2e3f6 100%;--cb:#c2e3f6;--tras:url(cielo/nubes/dia-tras.avif);--frente:url(cielo/nubes/dia-frente.avif);--lejos:url(cielo/nubes/dia-lejos.avif);--cerca:url(cielo/nubes/dia-cerca.avif)}
+[data-hora=tarde]{--vida:url(cielo/cuarto/vida-tarde.webp);--muebles:url(cielo/cuarto/muebles-tarde.webp);--vacio:url(cielo/cuarto/vacio-tarde.webp);--c:#06303f 0%,#0d4a5c 34%,#256a78 64%,#6c969a 76%,#e2b690 87%,#fbd3a4 100%;--cb:#fbd3a4;--tras:url(cielo/nubes/tarde-tras.avif);--frente:url(cielo/nubes/tarde-frente.avif);--lejos:url(cielo/nubes/tarde-lejos.avif);--cerca:url(cielo/nubes/tarde-cerca.avif)}
+[data-hora=noche]{--vida:url(cielo/cuarto/vida-noche.webp);--muebles:url(cielo/cuarto/muebles-noche.webp);--vacio:url(cielo/cuarto/vacio-noche.webp);--c:#040b1c 0%,#08182f 36%,#112c4c 64%,#2c5272 100%;--cb:#2c5272;--tras:url(cielo/nubes/noche-tras.avif);--frente:url(cielo/nubes/noche-frente.avif);--lejos:url(cielo/nubes/noche-lejos.avif);--cerca:url(cielo/nubes/noche-cerca.avif)}
 @media(max-width:820px){
  :root{--velo:url(cielo/nubes/velo-claro-m.avif)}:root[data-hora=noche]{--velo:url(cielo/nubes/velo-noche-m.avif)}
  [data-hora=amanecer]{--tras:url(cielo/nubes/amanecer-tras-m.avif);--frente:url(cielo/nubes/amanecer-frente-m.avif);--lejos:url(cielo/nubes/amanecer-lejos-m.avif);--cerca:url(cielo/nubes/amanecer-cerca-m.avif)}
@@ -65,7 +70,7 @@ var HORAS=['amanecer','dia','tarde','noche'],BARRA={amanecer:'#1f4a63',dia:'#074
 /* ---- base ---- */
 *{box-sizing:border-box;margin:0}
 html{overflow-y:scroll;scroll-padding-top:96px;-webkit-text-size-adjust:100%;background:var(--fondo);scrollbar-color:var(--espera) var(--fondo)}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html.mov{scroll-behavior:smooth}
 main{overflow-x:clip}
 body{color:var(--tinta);font:400 1.0625rem/1.6 "Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:#1a4654;color:#fff7ea}
@@ -93,11 +98,11 @@ img{display:block;max-width:none}
 .cab nav a{padding:9px 0;min-width:24px;text-align:center}
 .cab nav a:not(.escribe){text-decoration:underline transparent 1px;transition:text-decoration-color .25s}
 .cab nav a:not(.escribe):hover{text-decoration-color:currentColor}
-.escribe{padding:9px 19px 10px!important;border-radius:99px;background:rgb(255 255 255/.13);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3),inset 0 1px 0 rgb(255 255 255/.25);transition:background .3s,color .3s,box-shadow .3s}
-.escribe:hover{background:#fff;color:#13303c}
+.escribe{padding:9px 19px 10px!important;border-radius:99px;background:rgb(255 255 255/.13);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3),inset 0 1px 0 rgb(255 255 255/.25)}
+.escribe:hover{background:#fff;color:#13303c;transition:background .25s,color .25s}
 .cab :focus-visible,.cielo :focus-visible{outline-color:#ffd98c}
-.cab::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(var(--fondo) 58%,var(--fondo0));opacity:0;transition:opacity .35s}
-.cab nav::before{content:"";position:absolute;z-index:-1;inset:-7px -8px -7px -24px;border-radius:99px;background:rgb(9 38 50/.86);opacity:0;transition:opacity .35s}
+.cab::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(var(--fondo) 58%,var(--fondo0));opacity:0}
+.cab nav::before{content:"";position:absolute;z-index:-1;inset:-7px -8px -7px -24px;border-radius:99px;background:rgb(9 38 50/.86);opacity:0}
 .medio .cab nav::before{opacity:1}
 .claro .cab{color:var(--tinta)}
 .claro .cab::before{opacity:1}
@@ -107,7 +112,8 @@ img{display:block;max-width:none}
 .claro .cab :focus-visible{outline-color:var(--coral)}
 
 /* ---- portada ---- */
-.cielo{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--cb)}
+/* sin ancla: al recargar, el navegador mediría el nombre a mitad de la llegada y la página saldría corrida */
+.cielo{overflow-anchor:none;position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--cb)}
 .p{position:absolute;will-change:transform}
 .nube{display:block;width:100%;background-size:100% 100%;pointer-events:none}
 .n-tras .nube,.f-uno .nube{aspect-ratio:1400/923;background-image:var(--tras)}
@@ -141,8 +147,12 @@ img{display:block;max-width:none}
 /* se dibuja en pixeles de pantalla (--k por pixel de arte) y se reduce, para que en pantallas 3x no se deforme ninguno */
 .arte{--l:var(--k,var(--a));position:absolute;left:0;top:0;width:calc(var(--l)*500px);height:calc(var(--l)*404px);transform:scale(var(--inv,1));transform-origin:0 0}
 .cuarto{background-size:100% 100%;image-rendering:pixelated}
-.luz{background:url(cielo/cuarto/luz.webp) 0 0/100% 1600%;image-rendering:pixelated;opacity:0;transition:opacity .16s linear}
-.suave .cuarto,.suave .abanico{image-rendering:auto}
+.tibio{position:absolute;left:50%;top:60%;width:1px;height:1px;background-size:1px 1px}
+/* de paso estrena el desenfoque de las capturas y la máscara de la nube del cierre, que se compilan una sola vez */
+.llega .tibio::before{content:"";position:absolute;width:2px;height:2px;background:var(--velo);filter:blur(9px);transform:perspective(1500px) rotateX(17deg);will-change:transform}
+.llega .tibio::after{content:"";position:absolute;width:2px;height:2px;background:var(--velo),linear-gradient(var(--fondo0) 74%,var(--fondo) 97%);-webkit-mask-image:linear-gradient(#0000,#000 55%);mask-image:linear-gradient(#0000,#000 55%);transform:scaleY(-1)}
+.luz{background:url(cielo/cuarto/luz.webp) 0 0/100% 1600%;image-rendering:pixelated;opacity:0}
+.suave .arte{will-change:transform}
 :root[data-hora=amanecer] .cuarto{background-image:url(cielo/cuarto/isla-amanecer.webp)}
 :root[data-hora=dia] .cuarto{background-image:url(cielo/cuarto/isla-dia.webp)}
 :root[data-hora=tarde] .cuarto{background-image:url(cielo/cuarto/isla-tarde.webp)}
@@ -184,19 +194,61 @@ img{display:block;max-width:none}
 .hora label:has(:focus-visible){outline:2px solid #ffd98c;outline-offset:3px}
 .hora time{font-variant-numeric:tabular-nums}
 .sinreloj .hora time{display:none}
+.ritmo{display:flex;align-items:center;gap:7px;height:40px;min-width:40px;justify-content:center;padding:0;border:0;border-radius:99px;font:inherit;color:inherit;background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1px rgb(255 255 255/.24);cursor:pointer;transition:background .25s}
+.ritmo:hover{background:rgb(255 255 255/.22)}
+.ritmo svg{fill:currentColor;stroke:none}
+.mov .ritmo span,.mov .ritmo .va{display:none}
+html:not(.mov) .ritmo{padding:0 15px 0 11px;white-space:nowrap}
+html:not(.mov) .ritmo .para{display:none}
 
-@media(prefers-reduced-motion:no-preference){
- .js .flota{animation:flota 10s step-end infinite}
- .abanico{animation:gira .42s steps(4) infinite}
- .p>.nube{animation:deriva 90s ease-in-out infinite alternate}
- .n-cerca>.nube,.n-frente>.nube{animation-duration:70s;animation-direction:alternate-reverse}
- .velo>.nube,.velo-alto>.nube{animation:none}
- .fuera .flota,.fuera .abanico,.fuera .nube{animation-play-state:paused}
-}
+/* ---- movimiento ----
+   Todo cuelga de .mov: el botón de la portada lo pone y lo quita, y sin él la página queda quieta y completa. */
+.mov .flota{animation:flota 9s step-end infinite}
+.mov .abanico{animation:gira .42s steps(4) infinite}
+/* las nubes viajan de --v1 a --v2, en porcentaje de su ancho y sin descubrir el borde de la pantalla */
+.mov .p>.nube{animation:deriva var(--t,44s) ease-in-out infinite alternate}
+.n-tras{--v1:-4%;--v2:7%;--t:46s}.n-frente{--v1:9%;--v2:-13%;--t:34s}.n-lejos{--v1:1.6%;--v2:-9%;--t:52s}.n-cerca{--v1:0%;--v2:10%;--t:40s}.n-paso{--v1:12%;--v2:-26%;--t:38s}
+.f-uno{--v1:5%;--v2:-14%;--t:42s}.f-dos{--v1:-6%;--v2:16%;--t:36s}
+.mov .velo>.nube,.mov .velo-alto>.nube{animation:none}
+.mov .fuera .flota,.mov .fuera .abanico,.mov .fuera .nube,.mov .fuera .vida,.mov .fuera .garzas,.mov .fuera .astros,.mov .fuera .astros *,.mov .fuera .pieza,.mov .fuera.base .pieza{animation-play-state:paused!important}
 /* sube y baja de a un pixel de pantalla, así el dibujo nunca se emborrona */
-@keyframes flota{0%,96%{translate:0 0}5%,91%{translate:0 calc(var(--px)*-1)}10%,86%{translate:0 calc(var(--px)*-2)}15%,81%{translate:0 calc(var(--px)*-3)}20%,76%{translate:0 calc(var(--px)*-4)}26%,70%{translate:0 calc(var(--px)*-5)}33%,63%{translate:0 calc(var(--px)*-6)}42%{translate:0 calc(var(--px)*-7)}}
+@keyframes flota{0%,93.5%{translate:0 0}6.5%,88.5%{translate:0 calc(var(--px)*-1)}11.5%,84.9%{translate:0 calc(var(--px)*-2)}15.1%,81.8%{translate:0 calc(var(--px)*-3)}18.2%,79.0%{translate:0 calc(var(--px)*-4)}21.0%,76.3%{translate:0 calc(var(--px)*-5)}23.7%,73.7%{translate:0 calc(var(--px)*-6)}26.3%,71.0%{translate:0 calc(var(--px)*-7)}29.0%,68.2%{translate:0 calc(var(--px)*-8)}31.8%,65.1%{translate:0 calc(var(--px)*-9)}34.9%,61.5%{translate:0 calc(var(--px)*-10)}38.5%,56.5%{translate:0 calc(var(--px)*-11)}43.5%{translate:0 calc(var(--px)*-12)}}
 @keyframes gira{to{background-position-x:133.333%}}
-@keyframes deriva{from{transform:translate3d(-1.4%,0,0)}to{transform:translate3d(1.4%,0,0)}}
+@keyframes deriva{from{transform:translate3d(var(--v1),0,0)}to{transform:translate3d(var(--v2),0,0)}}
+
+/* el cuarto en uso: recortes animados sobre el dibujo. El cuadro 0 de cada tira es el dibujo quieto. */
+.vida,.mueble{position:absolute;left:calc(var(--l)*var(--x)*1px);top:calc(var(--l)*var(--y)*1px);width:calc(var(--l)*var(--w)*1px);height:calc(var(--l)*var(--h)*1px);background:var(--vida) 0 calc(var(--l)*var(--f)*-1px)/calc(var(--l)*2176px) auto no-repeat;image-rendering:pixelated}
+.vida{display:none}
+.mov.vive .vida{display:block;animation:tira calc(var(--q)*var(--ms,.12s)) steps(var(--q)) infinite}
+@keyframes tira{to{background-position-x:calc(var(--l)*var(--w)*var(--q)*-1px)}}
+/* la mata se mece contra el cielo: su recuadro se abre en el dibujo quieto para que no asome la hoja de atrás */
+.mov.vive .cuarto{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(var(--l)*16px) calc(var(--l)*102px),calc(var(--l)*16px) calc(var(--l)*211px),calc(var(--l)*134px) calc(var(--l)*211px),calc(var(--l)*134px) calc(var(--l)*102px),calc(var(--l)*16px) calc(var(--l)*102px))}
+
+/* la llegada: las nubes se apartan, el nombre sube entre ellas y el cuarto se amuebla solo */
+.llega:not(.suelto)[data-hora] .cuarto{background-image:var(--vacio)}
+.llega .ob span,.llega .ob::after{opacity:0!important;transition:none}
+.llega .n-cerca{translate:3vw -17svh}.llega .n-lejos{translate:-3vw -13svh}.llega .n-tras{translate:7vw 5svh}.llega .n-frente{translate:15vw 7svh}.llega .n-paso{translate:-17vw 0}
+.llega .nombre h1{translate:0 .34em}.llega .nombre p{opacity:0}
+.llega.ya .p{translate:0 0;transition:translate 2.1s var(--s)}
+.llega.ya .nombre h1{translate:0 0;transition:translate 1.5s var(--s)}.llega.ya .nombre p{opacity:1;transition:opacity .7s .5s}
+.mueble{background-image:var(--muebles);background-size:calc(var(--l)*206px) auto;opacity:0}
+.ya .mueble{animation:cae-mueble .36s step-end forwards;animation-delay:calc(var(--i)*.105s + .3s)}
+/* cae como cae un objeto: despacio al soltarlo, rápido al final, y un pixel de rebote */
+@keyframes cae-mueble{0%{opacity:1;transform:translateY(calc(var(--l)*-64px))}14%{opacity:1;transform:translateY(calc(var(--l)*-60px))}28%{opacity:1;transform:translateY(calc(var(--l)*-48px))}42%{opacity:1;transform:translateY(calc(var(--l)*-29px))}56%{opacity:1;transform:translateY(calc(var(--l)*-9px))}68%{opacity:1;transform:translateY(calc(var(--l)*1px))}84%{opacity:1;transform:translateY(calc(var(--l)*-2px))}100%{opacity:1;transform:none}}
+
+/* garzas de día, estrellas de noche */
+.garzas{display:none;position:absolute;z-index:1;left:0;top:15svh;width:calc(var(--a)*82px);height:calc(var(--a)*43px);background:url(cielo/cuarto/garzas.webp) 0 var(--gz)/800% 300%;image-rendering:pixelated;pointer-events:none;transform:translateX(-120%)}
+:root[data-hora=amanecer]{--gz:0%}:root[data-hora=dia]{--gz:50%}:root[data-hora=tarde]{--gz:100%}
+.mov:not([data-hora=noche]) .garzas{display:block;animation:aletea .96s steps(8) infinite,cruza 46s linear 3.5s infinite}
+@keyframes aletea{to{background-position-x:114.286%}}
+@keyframes cruza{0%{transform:translate(-120%,5svh)}22%{transform:translate(38vw,0)}48%,to{transform:translate(104vw,-7svh)}}
+.astros{display:none;position:absolute;inset:0 0 auto;height:100svh;pointer-events:none}
+.mov[data-hora=noche] #inicio .astros,.mov #contacto[data-hora=noche] .astros{display:block}
+.astros::before,.astros::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 9% 33%,#fff 1.3px,#fff0 2px),radial-gradient(circle at 34% 14%,#fff 1.1px,#fff0 1.8px),radial-gradient(circle at 61% 21%,#fff 1.4px,#fff0 2.1px),radial-gradient(circle at 88% 31%,#fff 1.2px,#fff0 1.9px);animation:titila 3.4s ease-in-out infinite alternate}
+.astros::after{background:radial-gradient(circle at 17% 11%,#fff 1.2px,#fff0 1.9px),radial-gradient(circle at 48% 8%,#fff 1.3px,#fff0 2px),radial-gradient(circle at 72% 29%,#fff 1.1px,#fff0 1.8px),radial-gradient(circle at 95% 12%,#fff 1.4px,#fff0 2.1px);animation:titila 4.7s ease-in-out -2.6s infinite alternate}
+@keyframes titila{from{opacity:.1}to{opacity:1}}
+.astros i{position:absolute;left:58%;top:9%;width:clamp(90px,11vw,170px);height:1.5px;border-radius:2px;background:linear-gradient(90deg,#fff0,#fff);rotate:157deg;transform-origin:100% 50%;opacity:0;animation:fugaz 13s 5s infinite}
+@keyframes fugaz{0%{opacity:0;transform:translateX(-60%) scaleX(.2)}1.2%{opacity:1}5%{opacity:0;transform:translateX(230%) scaleX(1)}to{opacity:0;transform:translateX(230%)}}
 /* cambio de hora: la luz entra por la puerta y barre la escena mientras el sol se mueve dentro del cuarto */
 ::view-transition-old(root){animation:none}
 ::view-transition-new(root){animation:barre 1.25s cubic-bezier(.45,.05,.35,1) both;-webkit-mask:linear-gradient(98deg,#000 36%,#0000 64%) 100% 0/320% 100%;mask:linear-gradient(98deg,#000 36%,#0000 64%) 100% 0/320% 100%}
@@ -234,7 +286,15 @@ img{display:block;max-width:none}
 .aire{width:100%;aspect-ratio:800/544;background-size:100% 100%}
 .a-dia{background-image:url(cielo/nubes/vineta-dia.avif)}.a-tarde{background-image:url(cielo/nubes/vineta-tarde.avif)}.a-amanecer{background-image:url(cielo/nubes/vineta-amanecer.avif)}
 :root[data-hora=noche] .a-dia{background-image:url(cielo/nubes/vineta-dia-noche.avif)}:root[data-hora=noche] .a-tarde{background-image:url(cielo/nubes/vineta-tarde-noche.avif)}:root[data-hora=noche] .a-amanecer{background-image:url(cielo/nubes/vineta-amanecer-noche.avif)}
-.pieza{display:block;width:calc(var(--w)*var(--u)*1px);height:calc(var(--h)*var(--u)*1px);background:var(--d) 0 0/100% 100%;image-rendering:pixelated}
+.pieza{display:block;width:calc(var(--w)*var(--u)*1px);height:calc(var(--h)*var(--u)*1px);background:var(--d) 0 0/calc(var(--q)*100%) 100%;image-rendering:pixelated}
+/* cada pieza repite lo que su objeto hace en el cuarto, y flota como él */
+.mov .pieza{animation:trabaja calc(var(--q)*.12s) steps(var(--q)) infinite,flota 7s step-end infinite}
+.mov .vineta:not(.ya) .pieza{opacity:0}
+.mov .vineta.ya .pieza{animation:trabaja calc(var(--q)*.12s) steps(var(--q)) infinite,flota 7s step-end .6s infinite,cae-pieza .46s step-end backwards}
+.mov .vineta.ya .aire{animation:asienta 1.1s .24s var(--s) backwards}
+@keyframes trabaja{to{background-position-x:calc(100%*var(--q)/(var(--q) - 1))}}
+@keyframes cae-pieza{0%{transform:translateY(calc(var(--u)*-56px))}15%{transform:translateY(calc(var(--u)*-52px))}30%{transform:translateY(calc(var(--u)*-41px))}44%{transform:translateY(calc(var(--u)*-24px))}57%{transform:translateY(calc(var(--u)*-6px))}69%{transform:translateY(calc(var(--u)*3px))}85%{transform:translateY(calc(var(--u)*-2px))}100%{transform:none}}
+@keyframes asienta{from{transform:scale(1.07,.86)}}
 :root[data-hora=noche] .pieza{background-image:var(--n)}
 .vineta .pieza{margin-bottom:6%}
 .proy h3{font-size:clamp(2.125rem,3.7vw,3.125rem)}
@@ -257,10 +317,11 @@ img{display:block;max-width:none}
 .alto .hecho{margin-top:18px}
 .baja{margin-top:clamp(60px,8.4vw,125px)}
 .baja .vineta{margin-inline:auto -34px}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
- .corre .lamina{animation:enfoca linear both;animation-timeline:view();animation-range:entry 0% entry 72%}
- @keyframes enfoca{from{filter:blur(9px);transform:scale(.965)}to{filter:blur(0);transform:none}}
-}}
+/* la captura llega recostada y borrosa, como lejos, y se endereza al subir */
+@supports(animation-timeline:view()){
+ .mov.corre .lamina{animation:enfoca linear both;animation-timeline:view();animation-range:entry 0% entry 82%}
+ @keyframes enfoca{from{filter:blur(9px);transform:perspective(1500px) translateY(46px) rotateX(17deg) scale(.92)}to{filter:blur(0);transform:perspective(1500px)}}
+}
 
 /* ---- la caja: ocho cartuchos, ocho proyectos ---- */
 .otros{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(24px,5vw,80px);margin-top:clamp(90px,8.4vw,128px)}
@@ -282,6 +343,10 @@ img{display:block;max-width:none}
 .lista a::before{content:"";position:absolute;inset:0;border-radius:12px}
 .lista p{grid-column:1/-1;color:var(--media);line-height:1.5}
 .lista small{font-size:.875rem;color:var(--tenue)}
+/* los cartuchos entran a la caja de atrás hacia adelante */
+.mov .estuche:not(.ya) .cart{opacity:0}
+.mov .estuche.ya .cart{animation:entra-cart .4s step-end backwards;animation-delay:calc(var(--i)*.1s + .1s)}
+@keyframes entra-cart{0%{opacity:0}1%{opacity:1;translate:0 calc(var(--u)*-62px)}16%{opacity:1;translate:0 calc(var(--u)*-57px)}32%{opacity:1;translate:0 calc(var(--u)*-44px)}48%{opacity:1;translate:0 calc(var(--u)*-24px)}64%{opacity:1;translate:0 calc(var(--u)*-6px)}78%{opacity:1;translate:0 calc(var(--u)*2px)}100%{translate:0 0}}
 @media(hover:hover){
  .caja .cart{pointer-events:auto;cursor:pointer}
  .cart.alza{transform:translateY(calc(-24*var(--u)*1px))}
@@ -310,7 +375,7 @@ img{display:block;max-width:none}
 .lleva{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(28px,3vw,44px)}
 .lleva .ir{margin:0;padding-inline:22px}
 .lleva .ir::before{content:none}
-@media(prefers-reduced-motion:no-preference){.panel.entra .base{animation:cae .7s var(--s)}.panel.entra>div:last-child{animation:aclara .6s var(--s)}}
+.mov .panel.entra .base{animation:cae .7s var(--s)}.mov .panel.entra>div:last-child{animation:aclara .6s var(--s)}
 @keyframes cae{from{transform:translateY(-26px);opacity:0;filter:blur(6px)}}
 @keyframes aclara{from{opacity:0;filter:blur(5px)}}
 .perfil.primero{margin-top:0;padding-bottom:clamp(110px,10vw,150px)}
@@ -327,6 +392,10 @@ img{display:block;max-width:none}
 :root[data-hora=noche] .libro{background-image:url(cielo/cuarto/libros-noche.webp)}
 .libros li:nth-child(even) .libro{translate:calc(var(--u)*7px) 0}
 .libros div{padding-top:calc(var(--u)*24px)}
+/* los libros se apilan: el de abajo cae primero */
+.mov .libros:not(.ya) .libro{opacity:0}
+.mov .libros.ya .libro{animation:apila .42s step-end backwards;animation-delay:calc((3 - var(--i))*.15s + .1s)}
+@keyframes apila{0%{opacity:0}1%{opacity:1;transform:translateY(calc(var(--u)*-70px))}16%{opacity:1;transform:translateY(calc(var(--u)*-64px))}32%{opacity:1;transform:translateY(calc(var(--u)*-49px))}48%{opacity:1;transform:translateY(calc(var(--u)*-26px))}64%{opacity:1;transform:translateY(calc(var(--u)*-5px))}78%{opacity:1;transform:translateY(calc(var(--u)*2px))}100%{transform:none}}
 .libros li:last-child{height:calc(71*var(--u)*1px)}
 .libros h3{font-size:1.375rem;line-height:1.25;letter-spacing:-.012em}
 .libros p{color:var(--media);line-height:1.45;margin-top:.15em}
@@ -350,7 +419,8 @@ img{display:block;max-width:none}
 :root[data-hora=noche] .pie{color:#13303c;bottom:14px}
 
 /* ---- tamaños ---- */
-@media(max-height:760px) and (orientation:landscape),(max-width:820px) and (orientation:landscape){.hora time{display:none}}
+@media(max-height:760px) and (orientation:landscape),(max-width:820px) and (orientation:landscape){.hora time{display:none}.hora .ritmo{background:rgb(9 38 50/.8)}}
+@media(max-height:500px) and (orientation:landscape){.ritmo span{display:none}html:not(.mov) .ritmo{padding:0}}
 @media(max-width:1100px){
  .ancho{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .ancho .vineta{grid-column:1/-1;width:380px;margin:-160px 0 -22px -40px}
@@ -367,6 +437,7 @@ img{display:block;max-width:none}
  .cab nav{width:100%;gap:clamp(12px,5vw,26px)}
  .escribe{margin-left:auto}
  .cab nav::before{inset:-6px -10px}
+ .ritmo span{display:none}html:not(.mov) .ritmo{padding:0}
  .hora{top:62px;right:var(--borde);flex-direction:row-reverse;justify-content:space-between}
  .nombre h1{line-height:.87}
  .nombre h1 span{display:block}
@@ -420,7 +491,8 @@ img{display:block;max-width:none}
  .cierra .pieza{--u:var(--u2)}
  .velo-alto{left:-60vw}.f-uno{top:8%;right:-58vw}.f-dos{bottom:auto;top:25%;left:-44vw}
 }
-@media(max-width:350px){.cab nav{gap:11px;font-size:.875rem}.escribe{padding-inline:14px!important}.hora time{display:none}.hora{justify-content:flex-start}}
+@media(max-width:380px){.hora time{display:none}}
+@media(max-width:350px){.cab nav{gap:11px;font-size:.875rem}.escribe{padding-inline:14px!important}}
 
 /* ---- papel ---- */
 @media print{
@@ -492,16 +564,18 @@ img{display:block;max-width:none}
       if(libre<0){f=Math.max(f+libre/1.74,w*.19);libre=0}
       ty=techo+libre*.36;base=fin-libre*.3;
     }
-    i.setProperty('--a',a);i.setProperty('--k',+(a*d).toFixed(4));i.setProperty('--inv',1/d);i.setProperty('--f',f.toFixed(2)+'px');i.setProperty('--ty',red(ty)+'px');i.setProperty('--ix',red(w/2-250*a-(ancho?f*.786:0))+'px');i.setProperty('--baja',(h-base).toFixed(1)+'px');i.setProperty('--crece',crece);i.setProperty('--mas',mas);
+    i.setProperty('--a',a);i.setProperty('--k',suave?1:+(a*d).toFixed(4));i.setProperty('--inv',suave?a:1/d); // sin pixel entero se dibuja a tamaño real y se reduce junto, para que los recortes animados no dejen costuras
+   i.setProperty('--f',f.toFixed(2)+'px');i.setProperty('--ty',red(ty)+'px');i.setProperty('--ix',red(w/2-250*a-(ancho?f*.786:0))+'px');i.setProperty('--baja',(h-base).toFixed(1)+'px');i.setProperty('--crece',crece);i.setProperty('--mas',mas);
     r.classList.toggle('suave',suave);r.classList.toggle('sinreloj',!!mas&&w<1700);r.classList.toggle('mini',a*500<240);r.classList.toggle('et2',a<.93&&a>=.74);r.classList.toggle('et3',a<.74);
-    i=r.style;i.setProperty('--px',1/d+'px');
+    i=r.style;i.setProperty('--px',Math.max(1,Math.round(d/1.5))/d+'px');
     i.setProperty('--u',Math.round(2*d)/d);i.setProperty('--u2',Math.max(1,Math.floor(1.45*d))/d);i.setProperty('--u1',Math.max(1,Math.round(d))/d);
   }
   mide();
   </script>
-  <fieldset class="hora"><legend class="vh">Hora del cielo</legend><div><label><input type="radio" name="hora" value="amanecer"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 14.5h16M5.5 14.5a4.5 4.5 0 0 1 9 0M10 2.5v4M7.9 4.5 10 2.4l2.1 2.1M3 8.2l1.6 1.3M17 8.2l-1.6 1.3"/></svg><span>Amanecer</span></label><label><input type="radio" name="hora" value="dia"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.9M10 15.9v1.9M2.2 10h1.9M15.9 10h1.9M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M4.5 15.5l1.3-1.3M14.2 5.8l1.3-1.3"/></svg><span>Día</span></label><label><input type="radio" name="hora" value="tarde" checked><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 14.5h16M5.5 14.5a4.5 4.5 0 0 1 9 0M5 17.5h10M10 2.4v4M7.9 4.4 10 6.5l2.1-2.1M3 8.2l1.6 1.3M17 8.2l-1.6 1.3"/></svg><span>Tarde</span></label><label><input type="radio" name="hora" value="noche"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16.4 12.1A7 7 0 0 1 7.9 3.6a7 7 0 1 0 8.5 8.5Z"/></svg><span>Noche</span></label></div><time id="reloj"></time></fieldset>
+  <fieldset class="hora"><legend class="vh">Hora del cielo</legend><div><label><input type="radio" name="hora" value="amanecer"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 14.5h16M5.5 14.5a4.5 4.5 0 0 1 9 0M10 2.5v4M7.9 4.5 10 2.4l2.1 2.1M3 8.2l1.6 1.3M17 8.2l-1.6 1.3"/></svg><span>Amanecer</span></label><label><input type="radio" name="hora" value="dia"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.2v1.9M10 15.9v1.9M2.2 10h1.9M15.9 10h1.9M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M4.5 15.5l1.3-1.3M14.2 5.8l1.3-1.3"/></svg><span>Día</span></label><label><input type="radio" name="hora" value="tarde" checked><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 14.5h16M5.5 14.5a4.5 4.5 0 0 1 9 0M5 17.5h10M10 2.4v4M7.9 4.4 10 6.5l2.1-2.1M3 8.2l1.6 1.3M17 8.2l-1.6 1.3"/></svg><span>Tarde</span></label><label><input type="radio" name="hora" value="noche"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M16.4 12.1A7 7 0 0 1 7.9 3.6a7 7 0 1 0 8.5 8.5Z"/></svg><span>Noche</span></label></div><button type="button" class="ritmo" id="ritmo"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="para" d="M6 4.5h2.6v11H6zM11.4 4.5H14v11h-2.6z"/><path class="va" d="M7 4.2v11.6l9-5.8z"/></svg><span>Activar movimiento</span></button><time id="reloj"></time></fieldset>
   <div class="p n-tras" data-p="-10,-6,.1"><i class="nube"></i></div>
-  <div class="isla" data-p="14,9,.16"><div class="flota"><div class="arte">
+  <i class="astros" aria-hidden="true"><i></i></i><i class="garzas" aria-hidden="true"></i>
+  <div class="isla" data-p="16,10,.24"><div class="flota"><div class="arte"><i class="tibio"></i>
     <div class="cuarto" role="img" aria-label="Cuarto en pixel art que flota en el cielo, con piso de baldosa, escritorio, puerta de balcón, abanico y los objetos que llevan a cada sección"></div>
     <i class="abanico"></i></div>
     <a class="ob fijo" href="#connecthub" style="--x:111;--y:101;--w:45;--h:86;--b:0;z-index:30;--x1:-30;--y1:-8;--x2:-40;--y2:-10.5;--x3:-48;--y3:-12.5"><i style="clip-path:polygon(-2% 58%,18% 20%,53% 5%,93% -1%,102% 1%,102% 7%,82% 90%,76% 93%,42% 101%,9% 93%,4% 90%,-2% 67%)"></i><span>ConnectHub</span></a>
@@ -525,7 +599,7 @@ img{display:block;max-width:none}
   </script>
   <div class="p n-paso" data-p="40,0,.2"><i class="nube"></i></div>
   <div class="p n-lejos" data-p="18,0,.05"><i class="nube"></i></div>
-  <div class="p n-cerca" data-p="34,0,-.07"><i class="nube"></i></div>
+  <div class="p n-cerca" data-p="34,0,-.13"><i class="nube"></i></div>
   <div class="p velo"><i class="nube"></i></div>
 </section>
 
@@ -539,7 +613,7 @@ img{display:block;max-width:none}
 <div class="w">
 <article class="proy ancho" id="connecthub" aria-labelledby="t-connecthub">
   <div class="lamina"><picture class="noc"><source media="(max-width:640px)" srcset="cielo/proyectos/connecthub-m-noche-1x.webp 400w, cielo/proyectos/connecthub-m-noche-2x.webp 800w" sizes="90vw" width="400" height="340"><img src="cielo/proyectos/connecthub-noche-1x.webp" srcset="cielo/proyectos/connecthub-noche-1x.webp 1240w, cielo/proyectos/connecthub-noche-2x.webp 2480w" sizes="(max-width:1385px) 90vw, 1240px" width="1240" height="667" alt="Publicación en ConnectHub con sus comentarios y las respuestas en hilo" loading="lazy"></picture><picture><source media="(max-width:640px)" srcset="cielo/proyectos/connecthub-m-1x.webp 400w, cielo/proyectos/connecthub-m-2x.webp 800w" sizes="90vw" width="400" height="340"><img src="cielo/proyectos/connecthub-1x.webp" srcset="cielo/proyectos/connecthub-1x.webp 1240w, cielo/proyectos/connecthub-2x.webp 2480w" sizes="(max-width:1385px) 90vw, 1240px" width="1240" height="667" alt="Publicación en ConnectHub con sus comentarios y las respuestas en hilo" loading="lazy"></picture></div>
-  <div class="vineta lz" aria-hidden="true"><i class="aire a-dia"></i><i class="pieza" style="--w:88;--h:95;--d:url(cielo/cuarto/pieza-connecthub-dia.webp);--n:url(cielo/cuarto/pieza-connecthub-noche.webp)"></i></div>
+  <div class="vineta lz" aria-hidden="true"><i class="aire a-dia"></i><i class="pieza" style="--w:88;--h:101;--q:32;--d:url(cielo/cuarto/pieza-connecthub-dia.webp);--n:url(cielo/cuarto/pieza-connecthub-noche.webp)"></i></div>
   <div class="dice"><h3 id="t-connecthub">ConnectHub</h3><p class="que">Red social pequeña con publicaciones, comentarios, seguidores y notificaciones que llegan en vivo.</p></div>
   <div class="hecho"><p>Si dos clics en «Me gusta» llegan casi al mismo tiempo, un índice único en la base rechaza el segundo. <a href="https://github.com/JeanCaicedo/ConnectHub/blob/c2a0ea1ea7b2d5b037a2e49bf2e543f1aae6927e/backend/ConnectHub.API/Data/ApplicationDbContext.cs#L49-L52">ApplicationDbContext.cs</a></p><p class="con">ASP.NET Core 8, Entity Framework, SQL Server, Angular 18</p><a class="ir" href="https://github.com/JeanCaicedo/ConnectHub"><svg width="17" height="17" aria-hidden="true"><use href="#gh"/></svg>Ver el código<span class="vh"> de ConnectHub</span></a></div>
 </article>
@@ -547,14 +621,14 @@ img{display:block;max-width:none}
 <div class="par">
 <article class="proy alto" id="asistente" aria-labelledby="t-asistente">
   <div class="lamina"><picture class="noc"><source media="(max-width:640px)" srcset="cielo/proyectos/asistente-m-noche-1x.webp 400w, cielo/proyectos/asistente-m-noche-2x.webp 800w" sizes="90vw" width="400" height="340"><img src="cielo/proyectos/asistente-noche-1x.webp" srcset="cielo/proyectos/asistente-noche-1x.webp 586w, cielo/proyectos/asistente-noche-2x.webp 1172w" sizes="(max-width:820px) 90vw, (max-width:1385px) 43vw, 586px" width="586" height="570" alt="Resumen de diciembre de 2026 en el asistente de finanzas: ingresos de $ 4.130.000 menos gastos de $ 3.616.200 dan un neto de $ 513.800" loading="lazy"></picture><picture><source media="(max-width:640px)" srcset="cielo/proyectos/asistente-m-1x.webp 400w, cielo/proyectos/asistente-m-2x.webp 800w" sizes="90vw" width="400" height="340"><img src="cielo/proyectos/asistente-1x.webp" srcset="cielo/proyectos/asistente-1x.webp 586w, cielo/proyectos/asistente-2x.webp 1172w" sizes="(max-width:820px) 90vw, (max-width:1385px) 43vw, 586px" width="586" height="570" alt="Resumen de diciembre de 2026 en el asistente de finanzas: ingresos de $ 4.130.000 menos gastos de $ 3.616.200 dan un neto de $ 513.800" loading="lazy"></picture></div>
-  <div class="vineta lz" aria-hidden="true"><i class="aire a-tarde"></i><i class="pieza" style="--w:124;--h:79;--d:url(cielo/cuarto/pieza-asistente-dia.webp);--n:url(cielo/cuarto/pieza-asistente-noche.webp)"></i></div>
+  <div class="vineta lz" aria-hidden="true"><i class="aire a-tarde"></i><i class="pieza" style="--w:124;--h:79;--q:32;--d:url(cielo/cuarto/pieza-asistente-dia.webp);--n:url(cielo/cuarto/pieza-asistente-noche.webp)"></i></div>
   <div class="dice"><h3 id="t-asistente">Asistente de finanzas con IA</h3><p class="que">Finanzas personales con presupuestos, metas y un chat para preguntar por tus gastos.</p></div>
   <div class="hecho"><p>El backend calcula cada monto. Si la IA escribe un monto que no se calculó, la app descarta su texto. <a href="https://github.com/JeanCaicedo/asistente-finanzas-ia/blob/6ee08c404b17bc761b0aa458912b69f59839a8b8/backend/app/services/chat.py#L215-L222">chat.py</a></p><p class="con">Python, FastAPI, SQLite, React, TypeScript, Gemini</p><a class="ir" href="https://github.com/JeanCaicedo/asistente-finanzas-ia"><svg width="17" height="17" aria-hidden="true"><use href="#gh"/></svg>Ver el código<span class="vh"> de Asistente de finanzas con IA</span></a></div>
 </article>
 
 <article class="proy alto baja" id="distrofy" aria-labelledby="t-distrofy">
   <div class="lamina"><picture><source media="(max-width:640px)" srcset="cielo/proyectos/distrofy-m-1x.webp 400w, cielo/proyectos/distrofy-m-2x.webp 800w" sizes="90vw" width="400" height="340"><img src="cielo/proyectos/distrofy-1x.webp" srcset="cielo/proyectos/distrofy-1x.webp 586w, cielo/proyectos/distrofy-2x.webp 1172w" sizes="(max-width:820px) 90vw, (max-width:1385px) 43vw, 586px" width="586" height="570" alt="Catálogo de Distrofy con las portadas de los productos sobre una repisa y el precio de cada uno" loading="lazy"></picture></div>
-  <div class="vineta lz" aria-hidden="true"><i class="aire a-amanecer"></i><i class="pieza" style="--w:108;--h:124;--d:url(cielo/cuarto/pieza-distrofy-dia.webp);--n:url(cielo/cuarto/pieza-distrofy-noche.webp)"></i></div>
+  <div class="vineta lz" aria-hidden="true"><i class="aire a-amanecer"></i><i class="pieza" style="--w:108;--h:124;--q:16;--d:url(cielo/cuarto/pieza-distrofy-dia.webp);--n:url(cielo/cuarto/pieza-distrofy-noche.webp)"></i></div>
   <div class="dice"><h3 id="t-distrofy">Distrofy</h3><p class="que">Tienda de productos digitales con catálogo, carrito y panel para vendedores. El pago es simulado.</p></div>
   <div class="hecho"><p>El enlace de descarga vence a los 7 días. Solo el comprador, con su sesión iniciada, puede pedir otro. <a href="https://github.com/JeanCaicedo/Distrofy/blob/0de180a491e9a8f02abc0334ceb745930d3f9a58/backend/src/main/java/com/distrofy/backend/service/PurchaseService.java#L90-L137">PurchaseService.java</a></p><p class="con">Java 17, Spring Boot 3, PostgreSQL, Angular 20</p><a class="ir" href="https://github.com/JeanCaicedo/Distrofy"><svg width="17" height="17" aria-hidden="true"><use href="#gh"/></svg>Ver el código<span class="vh"> de Distrofy</span></a></div>
 </article>
@@ -562,7 +636,7 @@ img{display:block;max-width:none}
 </div>
 <article class="proy ancho espejo" id="sgpr" aria-labelledby="t-sgpr">
   <div class="lamina"><picture><source media="(max-width:640px)" srcset="cielo/proyectos/sgpr-m-1x.webp 400w, cielo/proyectos/sgpr-m-2x.webp 800w" sizes="90vw" width="400" height="340"><img src="cielo/proyectos/sgpr-1x.webp" srcset="cielo/proyectos/sgpr-1x.webp 1240w, cielo/proyectos/sgpr-2x.webp 2480w" sizes="(max-width:1385px) 90vw, 1240px" width="1240" height="667" alt="Salón en SGPR con el pedido de la mesa 5: cada plato con su precio y un total de $ 159.300" loading="lazy"></picture></div>
-  <div class="vineta lz" aria-hidden="true"><i class="aire a-dia"></i><i class="pieza" style="--w:116;--h:88;--d:url(cielo/cuarto/pieza-sgpr-dia.webp);--n:url(cielo/cuarto/pieza-sgpr-noche.webp)"></i></div>
+  <div class="vineta lz" aria-hidden="true"><i class="aire a-dia"></i><i class="pieza" style="--w:116;--h:88;--q:16;--d:url(cielo/cuarto/pieza-sgpr-dia.webp);--n:url(cielo/cuarto/pieza-sgpr-noche.webp)"></i></div>
   <div class="dice"><h3 id="t-sgpr">SGPR</h3><p class="que">Sistema para restaurantes con mesas, pedidos, reservas e inventario. Es un proyecto académico en equipo, en desarrollo; yo hice casi todo.</p></div>
   <div class="hecho"><p>Al cancelar un pedido que no se ha servido, una sola transacción devuelve los insumos y manda la mesa a limpieza si no le quedan más pedidos. <a href="https://github.com/JeanCaicedo/SGPR/blob/994f08dd268bcaa4da73e23bc73d0592bc8ed754/database/schema.sql#L318-L380">schema.sql</a></p><p class="con">Node.js, Express, PostgreSQL, React</p><a class="ir" href="https://github.com/JeanCaicedo/SGPR"><svg width="17" height="17" aria-hidden="true"><use href="#gh"/></svg>Ver el código<span class="vh"> de SGPR</span></a></div>
 </article>
@@ -591,9 +665,9 @@ img{display:block;max-width:none}
 <section class="w perfil" id="perfil" aria-labelledby="t-per">
   <h2 id="t-per">Busco mi primera oportunidad en <span data-t="desarrollo">desarrollo</span>, <span data-t="soporte">soporte TI</span> u <span data-t="oficina">oficina</span>.</h2>
   <div class="paneles">
-    <div class="panel" id="desarrollo"><div class="base lz" aria-hidden="true"><i class="pieza" style="--w:224;--h:163;--d:url(cielo/cuarto/pieza-proyectos-dia.webp);--n:url(cielo/cuarto/pieza-proyectos-noche.webp)"></i></div><div><h3>Desarrollo</h3><ul><li>APIs REST con autenticación y roles</li><li>Bases de datos relacionales, desde el diseño</li><li>Interfaces web con Angular y React</li><li>Git, GitHub y documentación del proyecto</li></ul><p>También he practicado con NestJS, Prisma, GraphQL, Next.js, MongoDB, MySQL y Docker.</p></div></div>
-    <div class="panel" id="soporte"><div class="base lz" aria-hidden="true"><i class="pieza" style="--w:152;--h:112;--d:url(cielo/cuarto/pieza-soporte-dia.webp);--n:url(cielo/cuarto/pieza-soporte-noche.webp)"></i></div><div><h3>Soporte TI</h3><ul><li>Atención remota con AnyDesk y TeamViewer</li><li>Instalación de Windows 10 y 11, equipos e impresoras</li><li>Diagnóstico de red: IP, DNS, DHCP y VPN</li><li>Registro de cada caso y explicación paso a paso</li></ul><p>Como también programo, busco la causa del problema.</p></div></div>
-    <div class="panel" id="oficina"><div class="base lz" aria-hidden="true"><i class="pieza" style="--w:100;--h:87;--d:url(cielo/cuarto/pieza-cv-dia.webp);--n:url(cielo/cuarto/pieza-cv-noche.webp)"></i></div><div><h3>Oficina</h3><ul><li>Microsoft 365 y Google Workspace</li><li>Documentos ordenados y claros</li><li>Atención a personas que no son técnicas</li><li>Capacitación en el uso de herramientas</li></ul><p>Además resuelvo los problemas de equipos e impresoras que aparecen en cualquier oficina.</p></div></div>
+    <div class="panel" id="desarrollo"><div class="base lz" aria-hidden="true"><i class="pieza" style="--w:224;--h:163;--q:32;--d:url(cielo/cuarto/pieza-proyectos-dia.webp);--n:url(cielo/cuarto/pieza-proyectos-noche.webp)"></i></div><div><h3>Desarrollo</h3><ul><li>APIs REST con autenticación y roles</li><li>Bases de datos relacionales, desde el diseño</li><li>Interfaces web con Angular y React</li><li>Git, GitHub y documentación del proyecto</li></ul><p>También he practicado con NestJS, Prisma, GraphQL, Next.js, MongoDB, MySQL y Docker.</p></div></div>
+    <div class="panel" id="soporte"><div class="base lz" aria-hidden="true"><i class="pieza" style="--w:152;--h:112;--q:12;--d:url(cielo/cuarto/pieza-soporte-dia.webp);--n:url(cielo/cuarto/pieza-soporte-noche.webp)"></i></div><div><h3>Soporte TI</h3><ul><li>Atención remota con AnyDesk y TeamViewer</li><li>Instalación de Windows 10 y 11, equipos e impresoras</li><li>Diagnóstico de red: IP, DNS, DHCP y VPN</li><li>Registro de cada caso y explicación paso a paso</li></ul><p>Como también programo, busco la causa del problema.</p></div></div>
+    <div class="panel" id="oficina"><div class="base lz" aria-hidden="true"><i class="pieza" style="--w:100;--h:87;--q:32;--d:url(cielo/cuarto/pieza-cv-dia.webp);--n:url(cielo/cuarto/pieza-cv-noche.webp)"></i></div><div><h3>Oficina</h3><ul><li>Microsoft 365 y Google Workspace</li><li>Documentos ordenados y claros</li><li>Atención a personas que no son técnicas</li><li>Capacitación en el uso de herramientas</li></ul><p>Además resuelvo los problemas de equipos e impresoras que aparecen en cualquier oficina.</p></div></div>
   </div>
   <p class="lleva"><a class="ir" href="Curriculum.pdf" download="CV-Jean-Caicedo.pdf">Descargar CV (PDF)</a><a class="ir" href="#contacto">Escríbeme</a></p>
 </section>
@@ -615,8 +689,9 @@ img{display:block;max-width:none}
 
 <footer class="cielo lz" id="contacto" data-hora="noche">
   <script>document.currentScript.parentNode.dataset.hora=HORAS[(HORAS.indexOf(HORA)+1)%4]</script>
+  <i class="astros" aria-hidden="true"><i></i></i>
   <div class="p velo-alto"><i class="nube"></i></div><div class="p f-uno"><i class="nube"></i></div><div class="p f-dos"><i class="nube"></i></div>
-  <div class="cierra"><i class="pieza" style="--w:84;--h:73;--d:url(cielo/cuarto/pieza-contacto-dia.webp);--n:url(cielo/cuarto/pieza-contacto-noche.webp)"></i>
+  <div class="cierra"><i class="pieza" style="--w:84;--h:73;--q:32;--d:url(cielo/cuarto/pieza-contacto-dia.webp);--n:url(cielo/cuarto/pieza-contacto-noche.webp)"></i>
     <h2>Escríbeme</h2>
     <p>Si tienes una vacante, una práctica o un proyecto en el que pueda ayudar. Trabajo remoto, híbrido o presencial.</p>
     <a class="correo" href="mailto:juliojeancarlos780@gmail.com">juliojeancarlos780@gmail.com</a>
@@ -628,42 +703,51 @@ img{display:block;max-width:none}
 <script>
 (function(){
   var D=document,R=D.documentElement,$=function(s){return D.querySelector(s)},$$=function(s){return [].slice.call(D.querySelectorAll(s))};
-  var quieto=matchMedia('(prefers-reduced-motion: reduce)'),ini=$('#inicio'),fin=$('#contacto'),arte=$('.arte');
+  var ini=$('#inicio'),fin=$('#contacto'),arte=$('.arte');
 
   /* ---- hora ---- */
-  function trae(u){return new Promise(function(ok){var i=new Image();i.onload=i.onerror=ok;i.src=u})}
+  function trae(u){return new Promise(function(ok){var i=new Image();i.onload=function(){(i.decode?i.decode():Promise.resolve()).then(function(){ok(true)},function(){ok(true)})};i.onerror=function(){ok(false)};i.src=u})}
   function pinta(h){HORA=h;R.dataset.hora=h;fin.dataset.hora=HORAS[(HORAS.indexOf(h)+1)%4];$('[name=theme-color]').content=BARRA[h]}
   // El sol recorre el cuarto: luz.webp trae 16 momentos del día, cuatro entre hora y hora.
   var turno=0;
+  function apaga(){turno++;$$('.luz').forEach(function(e){e.remove()})}
   function recorre(de,a){
-    var yo=++turno,f=HORAS.indexOf(de)*4,q=(HORAS.indexOf(a)*4-f+16)%16,paso=q===12?-1:1,n=q===12?4:q,k=0;
-    $$('.luz').forEach(function(e){e.remove()});
+    apaga();
+    var yo=turno,f=HORAS.indexOf(de)*4,q=(HORAS.indexOf(a)*4-f+16)%16,paso=q===12?-1:1,n=q===12?4:q,k=0;
     var capas=[0,1].map(function(){var e=D.createElement('i');e.className='luz';arte.insertBefore(e,$('.abanico'));return e});
-    function pon(e,z,o){e.style.transition='none';e.style.backgroundPositionY=((f+paso*k+16)%16)/15*100+'%';e.style.zIndex=z;e.style.opacity=o;void e.offsetWidth;e.style.transition=''}
-    pon(capas[0],0,1);
-    (function sigue(){
+    function pon(e,z){e.style.backgroundPositionY=((f+paso*k+16)%16)/15*100+'%';e.style.zIndex=z;e.style.opacity=1}
+    pon(capas[0],0);
+    return function sigue(){
       if(yo!==turno)return;
       if(k===n)return setTimeout(function(){if(yo===turno)capas.forEach(function(e){e.remove()})},200);
-      k++;var e=capas[k%2];capas[1-k%2].style.zIndex=0;pon(e,1,0);e.style.opacity=1;
-      setTimeout(sigue,1150/n);
-    })();
+      k++;var e=capas[k%2];capas[1-k%2].style.zIndex=0;pon(e,1);
+      // El paso siguiente espera a que este termine de verse; con un temporizador, una pantalla trabada dejaría ver el cuarto de abajo.
+      e.animate([{opacity:0},{opacity:1}],1150/n).finished.then(sigue);
+    };
   }
   var pedido=0;
   function cambia(h){
-    var de=HORA,m=innerWidth<=820&&NUBE==='.avif'?'-m':'',yo=++pedido;
+    var m=innerWidth<=820&&NUBE==='.avif'?'-m':'',yo=++pedido;
     try{sessionStorage.setItem('hora',h)}catch(e){}
     var fotos=['tras','frente','lejos','cerca'].map(function(n){return trae('cielo/nubes/'+h+'-'+n+m+NUBE)});
     fotos.push(trae('cielo/cuarto/isla-'+h+'.webp'),trae('cielo/nubes/velo-'+(h==='noche'?'noche':'claro')+m+NUBE));
-    if(!quieto.matches)fotos.push(trae('cielo/cuarto/luz.webp'));
+    if(MOV)fotos.push(tibia(h,['cielo/cuarto/luz.webp']));
     Promise.race([Promise.all(fotos),new Promise(function(ok){setTimeout(ok,3000)})]).then(function(){
-      if(yo!==pedido||h===HORA)return;
-      if(quieto.matches)return pinta(h);
-      var ya=function(){pinta(h);recorre(de,h)};
-      if(D.startViewTransition)D.startViewTransition(ya);else ya();
+      if(yo!==pedido)return;
+      if(h===HORA)return apaga();
+      termina();if(!MOV)return pinta(h);
+      // La luz de la hora que se va se pinta primero, encima del mismo cuarto: así no parpadea al empezar.
+      var anda=recorre(HORA,h),ya=function(){pinta(h);vive()};
+      setTimeout(function(){
+        if(yo!==pedido)return;
+        if(!MOV){apaga();return pinta(h)}
+        if(!D.startViewTransition){ya();return anda()}
+        D.startViewTransition(ya).ready.then(anda,anda);
+      },150);
     });
   }
   $$('.hora input').forEach(function(i){i.checked=i.value===HORA;i.addEventListener('change',function(){cambia(i.value)})});
-  $('.hora').addEventListener('pointerenter',function(){if(!quieto.matches)trae('cielo/cuarto/luz.webp')},{once:true});
+  $('.hora').addEventListener('pointerenter',function(){if(MOV)trae('cielo/cuarto/luz.webp')},{once:true});
   function reloj(){$('#reloj').textContent=(innerWidth>820?'Barranquilla, ':'')+new Intl.DateTimeFormat('es-CO',{timeZone:'America/Bogota',hour:'numeric',minute:'2-digit'}).format(new Date()).replace(/ /g,' ')}
   reloj();setInterval(reloj,20000);
 
@@ -671,7 +755,54 @@ img{display:block;max-width:none}
   var carga=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');carga.unobserve(e.target)}})},{rootMargin:'900px 0px'});
   $$('.lz').forEach(function(e){carga.observe(e)});
   var para=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('fuera',!e.isIntersecting)})});
-  para.observe(ini);para.observe(fin);
+  para.observe(ini);para.observe(fin);$$('.vineta,.base').forEach(function(e){para.observe(e)});
+  // Las piezas, los cartuchos y los libros caen en su sitio la primera vez que se ven.
+  var cae=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cae.unobserve(e.target);calma(700).then(function(){e.target.classList.add('ya')})}})},{threshold:.35});
+  $$('.vineta,.estuche,.libros').forEach(function(e){cae.observe(e)});
+
+  /* ---- el cuarto en uso y la llegada ---- */
+  // x, y, ancho, alto, cuadros, fila en vida-*.webp y segundos por cuadro
+  var VIDA=[[16,102,118,109,16,97,0.17],[123,102,32,49,32,0],[311,86,59,48,32,49],[426,193,8,11,16,206],[236,171,19,34,32,217],[288,169,42,16,16,251],[293,230,68,53,32,267],[176,236,34,18,12,320],[257,247,43,45,32,338]],
+  // x, y, ancho, alto y fila en muebles-*.webp, del fondo al frente
+  MUEBLES=[[112,108,147,124,0],[254,62,206,180,124],[22,102,107,132,304],[404,119,85,122,436],[164,166,140,78,558],[266,165,158,101,636],[371,203,78,55,737],[82,195,124,72,792],[301,215,90,84,864],[139,216,153,94,948],[249,247,72,79,1042]];
+  function pon(c,v){var e=D.createElement('i');e.className=c;v=c==='vida'?{x:v[0],y:v[1],w:v[2],h:v[3],q:v[4],f:v[5],ms:(v[6]||.12)+'s'}:{x:v[0],y:v[1],w:v[2],h:v[3],f:v[4],i:v[5]};for(var k in v)e.style.setProperty('--'+k,v[k]);arte.insertBefore(e,$('.abanico'));return e}
+  VIDA.forEach(function(v){pon('vida',v)});
+  // El navegador descodifica un dibujo la primera vez que lo pinta y deja un hueco mientras tanto: se pinta antes, en un pixel tapado por el cuarto.
+  function tibia(h,mas){return calienta(['vida-','isla-'].map(function(n){return 'cielo/cuarto/'+n+h+'.webp'}).concat(mas||[]))}
+  function calienta(u){
+    return Promise.all(u.map(trae)).then(function(r){$('.tibio').style.backgroundImage=u.map(function(x){return 'url('+x+')'}).join();return new Promise(function(ok){setTimeout(function(){ok(r[0])},160)})});
+  }
+  var llegando=0,llego=false;
+  // La primera visita compila los efectos en la tarjeta gráfica y la pantalla se traba: la llegada espera a que los cuadros salgan seguidos.
+  function calma(tope){return new Promise(function(ok){var n=0,a=performance.now(),fin=a+tope;(function mira(t){n=t-a<34?n+1:0;a=t;if(n>5||t>fin)ok();else requestAnimationFrame(mira)})(a)})}
+  function vive(){var h=HORA,yo=llegando;tibia(h).then(function(ok){if(ok&&MOV&&h===HORA&&yo===llegando)R.classList.add('vive')})}
+  function termina(){llegando++;$$('.mueble').forEach(function(e){e.remove()});R.classList.remove('llega','ya','suelto')}
+  function llega(){
+    clearTimeout(SEGURO);llego=true;
+    var yo=++llegando,h=HORA,m=innerWidth<=820&&NUBE==='.avif'?'-m':'',falta;
+    R.classList.add('llega');
+    var listo=Promise.race([tibia(h),new Promise(function(ok){setTimeout(ok,8000)})]),fotos=['vacio-','muebles-'].map(function(n){return trae('cielo/cuarto/'+n+h+'.webp')});
+    Promise.race([Promise.all(fotos.concat(['cerca','lejos'].map(function(n){return trae('cielo/nubes/'+h+'-'+n+m+NUBE)}))),new Promise(function(ok){setTimeout(ok,1400)})]).then(function(r){return calma(2500).then(function(){return r})}).then(function(r){
+      if(yo!==llegando)return;
+      if(!r||!r[0]||!r[1]){falta=true;calienta(['cielo/cuarto/isla-'+h+'.webp']).then(function(){if(yo===llegando)R.classList.add('suelto')})} // sin los muebles a tiempo, el cuarto sale completo y solo se apartan las nubes
+      else MUEBLES.forEach(function(v,i){pon('mueble',v.concat(i))});
+      void R.offsetWidth;R.classList.add('ya');
+      setTimeout(function(){listo.then(function(){if(yo===llegando){termina();vive()}})},falta?2150:Math.max(2150,300+MUEBLES.length*105+380));
+    });
+  }
+  // Al activar el movimiento, el cuarto amueblado sigue a la vista hasta que el vacío está listo.
+  function estrena(){var yo=llegando,h=HORA;calienta(['vacio-','muebles-'].map(function(n){return 'cielo/cuarto/'+n+h+'.webp'})).then(function(){if(MOV&&yo===llegando)llega()})}
+  if(R.classList.contains('llega')&&scrollY<40)llega();else{termina();if(MOV)vive()}
+
+  /* ---- pausar o activar el movimiento ---- */
+  var ritmo=$('#ritmo');
+  function rotula(){var t=MOV?'Pausar movimiento':'Activar movimiento';ritmo.setAttribute('aria-label',t);ritmo.title=t}
+  ritmo.addEventListener('click',function(){
+    MOV=!MOV;try{localStorage.setItem('movimiento',MOV?'si':'no')}catch(e){}
+    termina();R.classList.toggle('mov',MOV);rotula();
+    if(MOV){if(llego)vive();else estrena();pedir()}else{R.classList.remove('vive');capas.forEach(function(c){c.e.style.transform=''})}
+  });
+  rotula();
 
   /* ---- desplazamiento y puntero ---- */
   // Tinta: las palabras se oscurecen a medida que suben por la pantalla.
@@ -691,7 +822,7 @@ img{display:block;max-width:none}
       var q=t.e.getBoundingClientRect(),n=Math.max(0,Math.ceil((vh*.86-q.top)/(q.height+vh*.3)*t.b.length));
       if(n!==t.n){t.n=n;t.b.forEach(function(b,i){b.classList.toggle('on',i<n)})}
     });
-    if(quieto.matches||r.bottom<0)return;
+    if(!MOV||r.bottom<0)return;
     mx+=(tx-mx)*.06;my+=(ty-my)*.06;
     capas.forEach(function(c){
       var a=mx*c.v[0],b=my*c.v[1]+y*c.v[2];
